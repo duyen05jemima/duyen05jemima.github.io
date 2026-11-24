@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Duyen Bachu's Disco Bunny | ITIS3135 | Product</title>
+
+    <link rel="stylesheet" href="styles/default.css">
+
+    <script src="https://lint.page/kit/4d0fe3.js"></script>
+</head>
+
+<body>
+
+    <div data-include="components/header.html"></div>
+
+    <main class="wide">
+
+        <h2>The Midnight Box</h2>
+
+        <header id="header">
+            <img id="header-img" src="images/disco-bunny.svg" alt="Disco Bunny Bakery logo: a bunny in sunglasses with a disco ball" width="200" height="200">
+            <nav id="nav-bar" aria-label="Product page sections">
+                <ul>
+                    <li><a class="nav-link" href="#features">Features</a></li>
+                    <li><a class="nav-link" href="#how-it-works">How It Works</a></li>
+                    <li><a class="nav-link" href="#pricing">Pricing</a></li>
+                </ul>
+            </nav>
+        </header>
+
+        <section class="hero">
+            <h3>Six sparkling treats. One box. Every full moon.</h3>
+            <p class="lede">
+                The Midnight Box delivers a rotating set of Disco Bunny Bakery
+                favorites straight to your door, still glowing.
+            </p>
+            <p><a class="button" href="#pricing">Pick your box</a></p>
+        </section>
+
+        <section id="features">
+            <h3>Features</h3>
+            <ul class="features">
+                <li>
+                    <span class="icon" aria-hidden="true">&#127856;</span>
+                    <strong>Baked to order</strong>
+                    <p>Every box is baked the night before it ships.</p>
+                </li>
+                <li>
+                    <span class="icon" aria-hidden="true">&#10024;</span>
+                    <strong>Glitter included</strong>
+                    <p>Edible silver shimmer on every single treat.</p>
+                </li>
+                <li>
+                    <span class="icon" aria-hidden="true">&#127925;</span>
+                    <strong>Playlist inside</strong>
+                    <p>A QR code unlocks the bunny's dance floor playlist.</p>
+                </li>
+            </ul>
+        </section>
+
+        <section id="how-it-works">
+            <h3>How It Works</h3>
+            <p>
+                Watch a short peek at the box. You choose a size, we bake,
+                and the bunny packs it with care.
+            </p>
+            <video id="video" controls preload="metadata" src="media/midnight-box.mp4" width="640" height="360">
+                Your browser does not support the video tag.
+                The clip shows the words Disco Bunny Bakery and The Midnight Box
+                over a color-shifting background.
+            </video>
+        </section>
+
+        <section id="pricing">
+            <h3>Pricing</h3>
+            <div id="pricing-tiers">
+                <div class="product">
+                    <h4 class="tier">Opening Act</h4>
+                    <p class="price">$18</p>
+                    <ul>
+                        <li>3 treats</li>
+                        <li>Monthly delivery</li>
+                        <li>Sparkle pack</li>
+                    </ul>
+                    <a class="button" href="#form">Choose</a>
+                </div>
+                <div class="product featured">
+                    <h4 class="tier">Dance Floor</h4>
+                    <p class="price">$32</p>
+                    <ul>
+                        <li>6 treats</li>
+                        <li>Monthly delivery</li>
+                        <li>Sparkle pack</li>
+                        <li>Playlist QR code</li>
+                    </ul>
+                    <a class="button" href="#form">Choose</a>
+                </div>
+                <div class="product">
+                    <h4 class="tier">After Party</h4>
+                    <p class="price">$55</p>
+                    <ul>
+                        <li>12 treats</li>
+                        <li>Twice monthly delivery</li>
+                        <li>Sparkle pack</li>
+                        <li>Playlist QR code</li>
+                        <li>Sticker of the bunny</li>
+                    </ul>
+                    <a class="button" href="#form">Choose</a>
+                </div>
+            </div>
+        </section>
+
+        <form id="form" action="https://www.freecodecamp.com/email-submit" method="post">
+            <label for="email">Get on the guest list. Enter your email for launch news.</label>
+            <input id="email" name="email" type="email" placeholder="Enter your email address" autocomplete="email" required>
+            <br>
+            <button id="submit" type="submit">Subscribe</button>
+        </form>
+
+    </main>
+
+    <div data-include="components/footer.html"></div>
+
+    <script src="scripts/HTMLInclude.min.js"></script>
+    <script src="https://divonbriesen.github.io/teaching/tools/standards-check.js" defer></script>
+
+</body>
+</html>

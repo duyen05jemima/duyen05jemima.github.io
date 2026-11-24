@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Duyen Bachu's Disco Bunny | ITIS3135 | Survey</title>
+
+    <link rel="stylesheet" href="styles/default.css">
+
+    <script src="https://lint.page/kit/4d0fe3.js"></script>
+</head>
+
+<body>
+
+    <div data-include="components/header.html"></div>
+
+    <main>
+
+        <h2 id="title">Disco Bunny Bakery Taste-Test Survey</h2>
+
+        <p id="description" class="lede">
+            Help the Disco Bunny pick the next treat to hit the dance floor.
+            Tell us a little about yourself and what you like to eat after
+            midnight. Fields marked required must be filled in.
+        </p>
+
+        <form id="survey-form" action="https://www.freecodecamp.com/email-submit" method="post">
+
+            <fieldset>
+                <legend>About you</legend>
+
+                <label id="name-label" for="name">Full name (required)</label>
+                <input id="name" name="name" type="text" placeholder="Enter your full name" autocomplete="name" required>
+
+                <label id="preferred-label" for="preferred-name">Preferred name</label>
+                <input id="preferred-name" name="preferred-name" type="text" placeholder="What should we call you?" autocomplete="nickname">
+
+                <label id="email-label" for="email">Email (required)</label>
+                <input id="email" name="email" type="email" placeholder="you@example.com" autocomplete="email" required>
+
+                <label id="phone-label" for="phone">Phone (optional)</label>
+                <input id="phone" name="phone" type="tel" placeholder="704-555-0123" autocomplete="tel">
+
+                <label id="number-label" for="number">Age (optional)</label>
+                <input id="number" name="age" type="number" min="10" max="120" placeholder="Age">
+                <p class="hint">Enter a number between 10 and 120.</p>
+
+                <label id="mascot-label" for="mascot">Your own mascot (optional)</label>
+                <input id="mascot" name="mascot" type="text" placeholder="e.g. Disco Bunny">
+            </fieldset>
+
+            <fieldset>
+                <legend>Your taste</legend>
+
+                <label for="dropdown">Which treat should we bake next?</label>
+                <select id="dropdown" name="treat" required>
+                    <option value="" disabled selected>Select a treat</option>
+                    <option value="cupcake">Mirror-Ball Cupcake</option>
+                    <option value="donut">Glitter Donut</option>
+                    <option value="macaron">Funky Macaron</option>
+                    <option value="cookie">Boogie Cookie</option>
+                    <option value="croissant">Midnight Croissant</option>
+                    <option value="cake">Velvet Rope Cake</option>
+                </select>
+
+                <label for="pickup-date">Preferred pickup date</label>
+                <input id="pickup-date" name="pickup-date" type="date">
+            </fieldset>
+
+            <fieldset>
+                <legend>How often do you eat dessert after dark?</legend>
+                <label><input type="radio" name="frequency" value="never" checked> Never, I sleep</label>
+                <label><input type="radio" name="frequency" value="sometimes"> Sometimes</label>
+                <label><input type="radio" name="frequency" value="weekly"> Every weekend</label>
+                <label><input type="radio" name="frequency" value="nightly"> Every single night</label>
+            </fieldset>
+
+            <fieldset>
+                <legend>Which flavors make you want to dance? (choose any)</legend>
+                <label><input type="checkbox" name="flavors" value="vanilla"> Vanilla bean</label>
+                <label><input type="checkbox" name="flavors" value="chocolate"> Dark chocolate</label>
+                <label><input type="checkbox" name="flavors" value="strawberry"> Strawberry</label>
+                <label><input type="checkbox" name="flavors" value="lemon"> Lemon</label>
+                <label><input type="checkbox" name="flavors" value="cinnamon"> Cinnamon</label>
+            </fieldset>
+
+            <label for="comments">Anything else we should know?</label>
+            <textarea id="comments" name="comments" rows="5" placeholder="Allergies, wild ideas, song requests..."></textarea>
+
+            <p><button id="submit" type="submit">Send to the Bunny</button></p>
+        </form>
+
+    </main>
+
+    <div data-include="components/footer.html"></div>
+
+    <script src="scripts/HTMLInclude.min.js"></script>
+    <script src="https://divonbriesen.github.io/teaching/tools/standards-check.js" defer></script>
+
+</body>
+</html>

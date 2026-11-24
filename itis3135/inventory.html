@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Duyen Bachu's Disco Bunny | ITIS3135 | Inventory</title>
+
+    <link rel="stylesheet" href="styles/default.css">
+
+    <script src="https://lint.page/kit/4d0fe3.js"></script>
+</head>
+
+<body>
+
+    <div data-include="components/header.html"></div>
+
+    <main class="wide">
+
+        <h2>Disco Bunny Bakery Inventory</h2>
+
+        <p class="lede">
+            What is on the shelves tonight. The bunny counts the trays
+            before the doors open at 9 p.m.
+        </p>
+
+        <div class="table-wrap">
+            <table id="inventory">
+                <caption>Treats on hand, with price per item and stock status</caption>
+                <thead>
+                    <tr>
+                        <th scope="col">Treat</th>
+                        <th scope="col">Category</th>
+                        <th scope="col" class="num">Quantity</th>
+                        <th scope="col" class="num">Price</th>
+                        <th scope="col">Status</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <th scope="row">Mirror-Ball Cupcake</th>
+                        <td>Cupcakes</td>
+                        <td class="num">48</td>
+                        <td class="num">$3.50</td>
+                        <td class="in-stock">In stock</td>
+                    </tr>
+                    <tr>
+                        <th scope="row">Glitter Donut</th>
+                        <td>Donuts</td>
+                        <td class="num">60</td>
+                        <td class="num">$2.75</td>
+                        <td class="in-stock">In stock</td>
+                    </tr>
+                    <tr>
+                        <th scope="row">Funky Macaron</th>
+                        <td>Macarons</td>
+                        <td class="num">12</td>
+                        <td class="num">$2.25</td>
+                        <td class="low-stock">Low stock</td>
+                    </tr>
+                    <tr>
+                        <th scope="row">Boogie Cookie</th>
+                        <td>Cookies</td>
+                        <td class="num">96</td>
+                        <td class="num">$2.00</td>
+                        <td class="in-stock">In stock</td>
+                    </tr>
+                    <tr>
+                        <th scope="row">Midnight Croissant</th>
+                        <td>Pastries</td>
+                        <td class="num">9</td>
+                        <td class="num">$4.25</td>
+                        <td class="low-stock">Low stock</td>
+                    </tr>
+                    <tr>
+                        <th scope="row">Velvet Rope Cake (slice)</th>
+                        <td>Cakes</td>
+                        <td class="num">0</td>
+                        <td class="num">$5.50</td>
+                        <td class="sold-out">Sold out</td>
+                    </tr>
+                    <tr>
+                        <th scope="row">Strobe-Light Brownie</th>
+                        <td>Brownies</td>
+                        <td class="num">30</td>
+                        <td class="num">$3.00</td>
+                        <td class="in-stock">In stock</td>
+                    </tr>
+                    <tr>
+                        <th scope="row">Platform Pretzel</th>
+                        <td>Pastries</td>
+                        <td class="num">22</td>
+                        <td class="num">$3.25</td>
+                        <td class="in-stock">In stock</td>
+                    </tr>
+                </tbody>
+                <tfoot>
+                    <tr>
+                        <th scope="row" colspan="2">Total items</th>
+                        <td class="num">277</td>
+                        <td class="num" colspan="2">Shelf value: $751.75</td>
+                    </tr>
+                </tfoot>
+            </table>
+        </div>
+
+    </main>
+
+    <div data-include="components/footer.html"></div>
+
+    <script src="scripts/HTMLInclude.min.js"></script>
+    <script src="https://divonbriesen.github.io/teaching/tools/standards-check.js" defer></script>
+
+</body>
+</html>
