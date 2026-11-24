@@ -13,7 +13,7 @@
 
 <body>
 
-    <div data-include="components/header.html"></div>
+    <header class="site-header"><h1>Duyen Bachu's Disco Bunny | ITIS3135</h1><p class="tagline">Front-End Web Application Development</p><nav aria-label="Main navigation"><ul><li><a href="index.html">Home</a></li><li><a href="contract.html">Contract</a></li><li><a href="survey.html">Survey</a></li><li><a href="cards.html">Playing Cards</a></li><li><a href="inventory.html">Inventory</a></li><li><a href="documentation.html">Instructions</a></li><li><a href="product.html">Product Landing</a></li><li><a href="introduction.html">Introduction</a></li><li><a href="about.html">About</a></li><li><a href="website_evaluations.html">Website Evaluations</a></li></ul></nav><nav class="secondary" aria-label="Other sites"><ul><li><a href="../">Personal Home</a></li><li><a href="stuff/BaD%20PaGe%20!.htm">Crappy Page</a></li></ul></nav></header>
 
     <main class="wide">
 
@@ -31,7 +31,7 @@
         </header>
 
         <section class="hero">
-            <h3>Six sparkling treats. One box. Every full moon.</h3>
+            <h3>Six sparkling treats. One box. Every month.</h3>
             <p class="lede">
                 The Midnight Box delivers a rotating set of Disco Bunny Bakery
                 favorites straight to your door, still glowing.
@@ -63,14 +63,14 @@
         <section id="how-it-works">
             <h3>How It Works</h3>
             <p>
-                Watch a short peek at the box. You choose a size, we bake,
+                Watch a short introductory title card. You choose a size, we bake,
                 and the bunny packs it with care.
             </p>
             <video id="video" controls preload="metadata" src="media/midnight-box.mp4" width="640" height="360">
                 Your browser does not support the video tag.
                 The clip shows the words Disco Bunny Bakery and The Midnight Box
-                over a color-shifting background.
-            </video>
+                over a purple background.
+            </video><p>Video description: a silent title card reads “Disco Bunny Bakery” and “The Midnight Box.”</p>
         </section>
 
         <section id="pricing">
@@ -112,8 +112,8 @@
             </div>
         </section>
 
-        <form id="form" action="https://www.freecodecamp.com/email-submit" method="post">
-            <label for="email">Get on the guest list. Enter your email for launch news.</label>
+        <form id="form" data-demo-form>
+            <label for="email">Get on the guest list. Enter a sample email for this classroom demonstration.</label>
             <input id="email" name="email" type="email" placeholder="Enter your email address" autocomplete="email" required>
             <br>
             <button id="submit" type="submit">Subscribe</button>
@@ -121,7 +121,7 @@
 
     </main>
 
-    <div data-include="components/footer.html"></div>
+    <footer class="site-footer"><nav aria-label="External profiles"><a href="https://webpages.charlotte.edu/dbachu/">Charlotte</a> · <a href="https://duyen05jemima.github.io/">GitHub Pages</a> · <a href="https://github.com/duyen05jemima">GitHub</a></nav><p>Designed by <a href="duyenjemimadesigns.com/">Duyen Jemima Bachu Designs</a> ©2026</p><!-- Add verified FCC certificate link here after earning it. --><p class="validation"><a data-validator="html" href="https://validator.w3.org/nu/">HTML Validation</a> · <a data-validator="css" href="https://jigsaw.w3.org/css-validator/">CSS Validation</a> · <a data-validator="wave" href="https://wave.webaim.org/">Accessibility Check</a></p></footer>
 
     <script src="scripts/HTMLInclude.min.js"></script>
     <script src="https://divonbriesen.github.io/teaching/tools/standards-check.js" defer></script>

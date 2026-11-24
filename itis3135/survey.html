@@ -13,7 +13,7 @@
 
 <body>
 
-    <div data-include="components/header.html"></div>
+    <header class="site-header"><h1>Duyen Bachu's Disco Bunny | ITIS3135</h1><p class="tagline">Front-End Web Application Development</p><nav aria-label="Main navigation"><ul><li><a href="index.html">Home</a></li><li><a href="contract.html">Contract</a></li><li><a href="survey.html">Survey</a></li><li><a href="cards.html">Playing Cards</a></li><li><a href="inventory.html">Inventory</a></li><li><a href="documentation.html">Instructions</a></li><li><a href="product.html">Product Landing</a></li><li><a href="introduction.html">Introduction</a></li><li><a href="about.html">About</a></li><li><a href="website_evaluations.html">Website Evaluations</a></li></ul></nav><nav class="secondary" aria-label="Other sites"><ul><li><a href="../">Personal Home</a></li><li><a href="stuff/BaD%20PaGe%20!.htm">Crappy Page</a></li></ul></nav></header>
 
     <main>
 
@@ -22,10 +22,10 @@
         <p id="description" class="lede">
             Help the Disco Bunny pick the next treat to hit the dance floor.
             Tell us a little about yourself and what you like to eat after
-            midnight. Fields marked required must be filled in.
+            midnight. Fields marked required must be filled in. This is a classroom demonstration; do not enter real personal information.
         </p>
 
-        <form id="survey-form" action="https://www.freecodecamp.com/email-submit" method="post">
+        <form id="survey-form" data-demo-form>
 
             <fieldset>
                 <legend>About you</legend>
@@ -53,7 +53,7 @@
             <fieldset>
                 <legend>Your taste</legend>
 
-                <label for="dropdown">Which treat should we bake next?</label>
+                <label for="dropdown">Which treat should we bake next? (required)</label>
                 <select id="dropdown" name="treat" required>
                     <option value="" disabled selected>Select a treat</option>
                     <option value="cupcake">Mirror-Ball Cupcake</option>
@@ -93,7 +93,7 @@
 
     </main>
 
-    <div data-include="components/footer.html"></div>
+    <footer class="site-footer"><nav aria-label="External profiles"><a href="https://webpages.charlotte.edu/dbachu/">Charlotte</a> · <a href="https://duyen05jemima.github.io/">GitHub Pages</a> · <a href="https://github.com/duyen05jemima">GitHub</a></nav><p>Designed by <a href="duyenjemimadesigns.com/">Duyen Jemima Bachu Designs</a> ©2026</p><!-- Add verified FCC certificate link here after earning it. --><p class="validation"><a data-validator="html" href="https://validator.w3.org/nu/">HTML Validation</a> · <a data-validator="css" href="https://jigsaw.w3.org/css-validator/">CSS Validation</a> · <a data-validator="wave" href="https://wave.webaim.org/">Accessibility Check</a></p></footer>
 
     <script src="scripts/HTMLInclude.min.js"></script>
     <script src="https://divonbriesen.github.io/teaching/tools/standards-check.js" defer></script>
