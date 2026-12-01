@@ -32,7 +32,7 @@
             Fields marked with an asterisk are required.
         </p>
 
-        <!-- This form collects the personal, academic, course, and profile information. -->
+        <!-- This form collects personal, academic, course, and profile information. -->
         <form id="introduction-form">
 
             <fieldset>
@@ -157,8 +157,7 @@
                     and reason for taking it.
                 </p>
 
-                <!-- This div contains all course-entry divs. -->
-                <!-- The course-entry class styles each course and JavaScript uses it to collect course information. -->
+                <!-- JavaScript uses course-entry to collect course information. -->
                 <div id="courses-container">
 
                     <div class="course-entry">
@@ -362,6 +361,7 @@
                 <label for="linkLabel1">Link 1 Label *</label>
                 <input type="text" id="linkLabel1" name="linkLabel1"
                     value="CLT Web" required>
+
                 <label for="linkUrl1">Link 1 URL *</label>
                 <input type="url" id="linkUrl1" name="linkUrl1"
                     value="https://webpages.charlotte.edu/dbachu/" required>
@@ -369,6 +369,7 @@
                 <label for="linkLabel2">Link 2 Label *</label>
                 <input type="text" id="linkLabel2" name="linkLabel2"
                     value="GitHub.io" required>
+
                 <label for="linkUrl2">Link 2 URL *</label>
                 <input type="url" id="linkUrl2" name="linkUrl2"
                     value="https://duyen05jemima.github.io/" required>
@@ -376,6 +377,7 @@
                 <label for="linkLabel3">Link 3 Label *</label>
                 <input type="text" id="linkLabel3" name="linkLabel3"
                     value="GitHub" required>
+
                 <label for="linkUrl3">Link 3 URL *</label>
                 <input type="url" id="linkUrl3" name="linkUrl3"
                     value="https://github.com/duyen05jemima" required>
@@ -383,6 +385,7 @@
                 <label for="linkLabel4">Link 4 Label *</label>
                 <input type="text" id="linkLabel4" name="linkLabel4"
                     value="freeCodeCamp" required>
+
                 <label for="linkUrl4">Link 4 URL *</label>
                 <input type="url" id="linkUrl4" name="linkUrl4"
                     value="https://www.freecodecamp.org/dbachu" required>
@@ -390,6 +393,7 @@
                 <label for="linkLabel5">Link 5 Label *</label>
                 <input type="text" id="linkLabel5" name="linkLabel5"
                     value="Codecademy" required>
+
                 <label for="linkUrl5">Link 5 URL *</label>
                 <input type="url" id="linkUrl5" name="linkUrl5"
                     value="https://www.codecademy.com/profiles/dbachu" required>
@@ -397,6 +401,7 @@
                 <label for="linkLabel6">Link 6 Label *</label>
                 <input type="text" id="linkLabel6" name="linkLabel6"
                     value="LinkedIn" required>
+
                 <label for="linkUrl6">Link 6 URL *</label>
                 <input type="url" id="linkUrl6" name="linkUrl6"
                     value="https://www.linkedin.com/in/duyen-bachu-9570a33b0/"
@@ -405,22 +410,32 @@
 
             <p>* Required fields</p>
 
-            <!-- This div groups the form buttons and uses the form-buttons class for layout. -->
+            <!-- Form buttons -->
             <div class="form-buttons">
+
                 <!-- M12 buttons -->
                 <button type="submit">Submit</button>
                 <button type="reset">Reset</button>
                 <button type="button" id="clear-form">Clear</button>
 
-                <!-- M13 buttons generate HTML, JSON, and XML representations. -->
-                <button type="button" id="generate-html">Generate HTML</button>
-                <button type="button" id="generate-json">Generate JSON</button>
-                <button type="button" id="generate-xml">Generate XML</button>
+                <!-- M13 buttons -->
+                <button type="button" id="generate-html">
+                    Generate HTML
+                </button>
+
+                <button type="button" id="generate-json">
+                    Generate JSON
+                </button>
+
+                <button type="button" id="generate-xml">
+                    Generate XML
+                </button>
+
             </div>
 
         </form>
 
-        <!-- This section displays generated code without replacing the form. -->
+        <!-- Generated code appears here. -->
         <section id="generated-output" aria-live="polite">
             <h3>Generated Output</h3>
 
@@ -429,7 +444,6 @@
                 from your current form information.
             </p>
 
-            <!-- This div is where JavaScript adds the generated text areas. -->
             <div id="output-container"></div>
         </section>
 

@@ -1,0 +1,43 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <meta name="description"
+        content="View introductions submitted by classmates in ITIS 3135.">
+
+    <title>Duyen Bachu's Disco Bunny | ITIS 3135 | Class Introductions</title>
+
+    <link rel="stylesheet" href="styles/default.css">
+    <link rel="icon" href="images/favicon.ico" type="image/x-icon">
+
+    <script src="scripts/HTMLInclude.min.js"></script>
+    <script src="scripts/introductions.js" defer></script>
+</head>
+
+<body>
+    <div data-include="components/header.html"></div>
+
+    <main id="main-content">
+        <h2>Class Introductions</h2>
+
+        <p>
+            Welcome to the ITIS 3135 Class Introductions page!
+            Explore the introductions submitted by students in our class.
+        </p>
+
+        <p id="loading-message" aria-live="polite">
+            Loading classmates' introductions...
+        </p>
+
+        <div id="classmates-container"></div>
+    </main>
+
+    <div data-include="components/footer.html"></div>
+
+    <script src="scripts/HTMLInclude.min.js"></script>
+    <script src="https://divonbriesen.github.io/teaching/tools/standards-check.js" defer></script>
+</body>
+</html>
