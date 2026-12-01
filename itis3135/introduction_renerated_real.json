@@ -1,0 +1,90 @@
+{
+    "firstName": "Duyen",
+    "middleName": "Jemima",
+    "nickname": "DJ",
+    "lastName": "Bachu",
+    "acknowledgment": "I understand that this is a public document, and I won’t put anything here I wouldn’t want anyone to see.",
+    "acknowledgmentDate": "8/25/2026",
+    "prettyNameDivider": "~",
+    "adjectives": "Disco",
+    "animal": "Bunny",
+    "img": "images/disco-bunny.svg",
+    "pictureAlt": "Illustrated Disco Bunny mascot wearing sunglasses",
+    "caption": "Random Picture of me!!",
+    "personalInfo": "Hi, my name is Duyen (you can call me DJ or Jemima), and I am a third-year student at UNC Charlotte. I am a Computer Science major with a concentration in Systems and Networks. Outside of school, I like to bake, play sports, and spend time with my friends.",
+    "personalBackground": "I was raised in Bengaluru, Karnataka, India, and moved to North Carolina six years ago.",
+    "professionalBackground": "None currently.",
+    "academicBackground": "I am currently pursuing a Bachelor's Degree in Computer Science.",
+    "primaryWorkComputer": "Lenovo Slim 7 Pro X, Windows 11 25H2.",
+    "primaryWorkLocation": "Walis dorm.",
+    "alternateComputerLocation": "None currently.",
+    "interests": "Baking, playing sports, and spending time with my friends.",
+    "courses": [
+        {
+            "department": "ITIS",
+            "courseNumber": "3135",
+            "courseTitle": "Front-End Web App Development",
+            "reasonForTaking": "To get more experience with web development."
+        },
+        {
+            "department": "ITCS",
+            "courseNumber": "3153",
+            "courseTitle": "Intro Artificial Intelligence",
+            "reasonForTaking": "To learn more about AI."
+        },
+        {
+            "department": "ITIS",
+            "courseNumber": "4246",
+            "courseTitle": "Competitive Cyber Defense",
+            "reasonForTaking": "To gain more knowledge about cybersecurity."
+        },
+        {
+            "department": "ITIS",
+            "courseNumber": "4166",
+            "courseTitle": "Backend Application Development",
+            "reasonForTaking": "To learn about backend development."
+        },
+        {
+            "department": "STAT",
+            "courseNumber": "3110",
+            "courseTitle": "Applied Regression",
+            "reasonForTaking": "Required to fulfill mathematics minor requirements."
+        },
+        {
+            "department": "ITSC",
+            "courseNumber": "4155",
+            "courseTitle": "Software Development Projects",
+            "reasonForTaking": "To gain more team project experience and complete projects that I can include in my resume."
+        }
+    ],
+    "quote": "“We loved because he first loved us.”",
+    "quoteAuthor": "1 John 4:19",
+    "funnyItem": "I can wiggle my ears and move each of my eyes individually.",
+    "somethingToShare": "",
+    "footerLinks": [
+        {
+            "label": "CLT Web",
+            "url": "https://webpages.charlotte.edu/dbachu/"
+        },
+        {
+            "label": "GitHub.io",
+            "url": "https://duyen05jemima.github.io/"
+        },
+        {
+            "label": "GitHub",
+            "url": "https://github.com/duyen05jemima"
+        },
+        {
+            "label": "freeCodeCamp",
+            "url": "https://www.freecodecamp.org/dbachu"
+        },
+        {
+            "label": "Codecademy",
+            "url": "https://www.codecademy.com/profiles/dbachu"
+        },
+        {
+            "label": "LinkedIn",
+            "url": "https://www.linkedin.com/in/duyen-bachu-9570a33b0/"
+        }
+    ]
+}

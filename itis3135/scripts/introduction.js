@@ -14,13 +14,13 @@ document.addEventListener("DOMContentLoaded", function () {
     const generateXMLButton = document.getElementById("generate-xml");
     const outputContainer = document.getElementById("output-container");
 
-    // Store the original form and course values for the Reset button.
+    // Store original form values for the Reset button.
     const originalCoursesHTML = coursesContainer.innerHTML;
     const defaultImage = "images/disco-bunny.svg";
 
     let uploadedImage = "";
 
-    // Escape user input before inserting it into generated HTML.
+    // Escape user input before inserting it into HTML.
     function escapeHTML(value) {
         return String(value).replace(/[&<>"']/g, function (character) {
             const characters = {
@@ -93,7 +93,7 @@ document.addEventListener("DOMContentLoaded", function () {
         });
     }
 
-    // Create a new course entry with a Remove Course button.
+    // Create a new course entry.
     function addCourse() {
         const courseNumber =
             coursesContainer.querySelectorAll(".course-entry").length + 1;
@@ -138,10 +138,10 @@ document.addEventListener("DOMContentLoaded", function () {
         updateCourseNumbers();
     }
 
-    // Add a course when the visitor clicks the button.
+    // Add a course when the button is clicked.
     addCourseButton.addEventListener("click", addCourse);
 
-    // Remove a course when its Remove Course button is clicked.
+    // Remove a course when its button is clicked.
     coursesContainer.addEventListener("click", function (event) {
         if (event.target.classList.contains("remove-course")) {
             const entries =
@@ -197,7 +197,6 @@ document.addEventListener("DOMContentLoaded", function () {
             field.value = "";
         });
 
-        // Keep one empty course so the visitor can add course information.
         coursesContainer.innerHTML = `
             <div class="course-entry">
                 <h4>Course 1</h4>
@@ -244,7 +243,6 @@ document.addEventListener("DOMContentLoaded", function () {
 
         coursesContainer.innerHTML = originalCoursesHTML;
 
-        // Restore each field's original HTML default value.
         form.querySelectorAll("input, textarea").forEach(function (field) {
             if (field.type === "file") {
                 field.value = "";
@@ -298,7 +296,7 @@ document.addEventListener("DOMContentLoaded", function () {
         });
     }
 
-    // Collect all current form information into one object.
+    // Collect all current form information.
     function collectFormData() {
         const firstName = getValue("firstName");
         const middleName = getValue("middleName");
@@ -529,14 +527,13 @@ document.addEventListener("DOMContentLoaded", function () {
         `;
     }
 
-    // Display generated code in a textarea at the bottom of the page.
+    // Display generated code in a textarea.
     function showOutput(type, title, content) {
         const sectionId = `${type}-output-section`;
         const textareaId = `${type}-output`;
 
         let section = document.getElementById(sectionId);
 
-        // Create the section the first time the button is clicked.
         if (!section) {
             section = document.createElement("section");
             section.id = sectionId;
@@ -561,7 +558,6 @@ document.addEventListener("DOMContentLoaded", function () {
             outputContainer.appendChild(section);
         }
 
-        // Update the existing textarea when the button is clicked again.
         document.getElementById(textareaId).value = content;
 
         section.scrollIntoView({
@@ -590,9 +586,47 @@ ${buildIntroductionHTML(data)}
 </html>`;
     }
 
-    // Generate formatted JSON.
+    // Generate JSON using the Introduction Form assignment field names.
     function generateJSON(data) {
-        return JSON.stringify(data, null, 4);
+        const introductionData = {
+            firstName: data.firstName,
+            middleName: data.middleName,
+            nickname: data.nickname,
+            lastName: data.lastName,
+
+            acknowledgment: data.acknowledgment,
+            acknowledgmentDate: data.formattedDate,
+
+            prettyNameDivider: data.mascot.divider,
+            adjectives: data.mascot.adjective,
+            animal: data.mascot.animal,
+
+            img: data.picture.source,
+            pictureAlt: data.picture.alt,
+            caption: data.picture.caption,
+
+            personalInfo: data.personalStatement,
+            personalBackground: data.background.personal,
+            professionalBackground: data.background.professional,
+            academicBackground: data.background.academic,
+            primaryWorkComputer: data.background.primaryWorkComputer,
+            primaryWorkLocation: data.background.primaryWorkLocation,
+            alternateComputerLocation:
+                data.background.alternateComputerLocation,
+            interests: data.background.interests,
+
+            courses: data.courses,
+
+            quote: data.favoriteQuote.quote,
+            quoteAuthor: data.favoriteQuote.author,
+
+            funnyItem: data.additionalInformation.funnyItem,
+            somethingToShare: data.additionalInformation.somethingToShare,
+
+            footerLinks: data.links
+        };
+
+        return JSON.stringify(introductionData, null, 4);
     }
 
     // Generate XML elements safely.
@@ -719,11 +753,9 @@ ${linksXML}
 
         main.innerHTML = buildIntroductionHTML(data);
 
-        // Change the browser tab title.
         document.title =
             "Duyen Bachu’s Disco Bunny | ITIS3135 | Introduction Form";
 
-        // Reload the original prefilled form when requested.
         document.getElementById("start-over").addEventListener(
             "click",
             function (event) {
