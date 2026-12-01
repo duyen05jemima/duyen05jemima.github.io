@@ -4,59 +4,217 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="description" content="Duyen Jemima Bachu's personal webpage at UNC Charlotte.">
 
-    <title>Duyen Jemima Bachu | UNC Charlotte</title>
+    <meta name="description"
+        content="Duyen Jemima Bachu's personal webpage at UNC Charlotte.">
 
-    <link rel="stylesheet" href="styles/default.css">
+    <title>Duyen Jemima Bachu | Welcome to My Personal Webpage!</title>
 
-    <script src="https://lint.page/kit/4d0fe3.js" crossorigin="anonymous"></script>
+    <link rel="icon" href="images/favicon.svg" type="image/svg+xml">
+
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            max-width: 1100px;
+            margin: 0 auto;
+            background-color: #e9eef6;
+            color: #1b2333;
+            font-family: Verdana, Geneva, sans-serif;
+            font-size: 1.05rem;
+            line-height: 1.6;
+        }
+
+        /*
+            This div groups the page content and keeps the layout
+            organized. The page-wrapper ID identifies this container.
+        */
+        #page-wrapper {
+            margin: 0 auto;
+            /* White background separates the content from the page background. */
+            background-color: #ffffff;
+            min-height: 100vh;
+            padding: 25px;
+        }
+
+        header {
+            text-align: center;
+            background-color: #1f2a44;
+            /* White text provides contrast against the dark navy header. */
+            color: #ffffff;
+            padding: 25px;
+            border-radius: 10px;
+        }
+
+        /*
+            The page-title class gives the main heading its own
+            font and allows its size to change on smaller screens.
+        */
+        .page-title {
+            margin: 0;
+            font-size: 2.2rem;
+            font-family: Georgia, "Times New Roman", serif;
+        }
+
+        /*
+            The site-logo class controls the size and spacing
+            of the decorative inline SVG logo.
+        */
+        .site-logo {
+            width: 65px;
+            height: 65px;
+            margin-top: 10px;
+        }
+
+        header p {
+            margin-bottom: 0;
+            color: #f3d98b;
+        }
+
+        nav {
+            margin: 20px 0;
+            padding: 12px;
+            text-align: center;
+            background-color: #f3d98b;
+            border-radius: 8px;
+        }
+
+        nav a {
+            color: #1f2a44;
+            text-decoration: none;
+            font-weight: bold;
+            margin: 0 15px;
+        }
+
+        nav a:hover {
+            text-decoration: underline;
+        }
+
+        main {
+            padding: 10px 5px;
+        }
+
+        h2 {
+            color: #1f2a44;
+            border-bottom: 2px solid #f3d98b;
+            padding-bottom: 8px;
+        }
+
+        h3 {
+            color: #34476b;
+        }
+
+        section {
+            margin-bottom: 30px;
+        }
+
+        ul {
+            padding-left: 25px;
+        }
+
+        li {
+            margin-bottom: 10px;
+        }
+
+        a {
+            color: #174f91;
+        }
+
+        a:hover {
+            color: #8a5b00;
+        }
+
+        footer {
+            margin-top: 30px;
+            padding: 20px;
+            text-align: center;
+            background-color: #1f2a44;
+            /* White text contrasts with the dark navy footer. */
+            color: #ffffff;
+            border-radius: 8px;
+        }
+
+        footer a {
+            color: #f3d98b;
+        }
+
+        @media screen and (max-width: 600px) {
+            #page-wrapper {
+                padding: 15px;
+            }
+
+            .page-title {
+                font-size: 1.6rem;
+            }
+
+            nav a {
+                display: block;
+                margin: 8px 0;
+            }
+        }
+    </style>
+
+    <script src="https://lint.page/kit/4d0fe3.js"
+        crossorigin="anonymous"></script>
 </head>
 
 <body>
-
     <div id="page-wrapper">
-
         <header>
-            <h1>Duyen Jemima Bachu</h1>
-            <p>My Personal Webpage | UNC Charlotte</p>
+            <h1 class="page-title">Duyen Jemima Bachu</h1>
+
+            <svg class="site-logo"
+                xmlns="http://www.w3.org/2000/svg"
+                viewBox="0 0 70 70"
+                role="img"
+                aria-label="Decorative star logo">
+                <rect width="70" height="70" rx="14" fill="#f3d98b"/>
+                <path d="M35 8 L42 27 L62 27 L46 40 L52 60 L35 48 L18 60 L24 40 L8 27 L28 27 Z"
+                    fill="#1f2a44"/>
+            </svg>
+
+            <p><em>My Personal Webpage | UNC Charlotte</em></p>
         </header>
 
-        <main>
+        <nav aria-label="Main navigation">
+            <a href="#home">Home</a>
+            <a href="#websites">My Websites</a>
+            <a href="itis3135/">ITIS 3135</a>
+        </nav>
+
+        <main id="home">
             <section aria-labelledby="welcome-heading">
-                <h2 id="welcome-heading">Welcome to My Personal Webpage!</h2>
+                <h2 id="welcome-heading">
+                    Welcome to My Personal Webpage!
+                </h2>
 
                 <p>
-                    Hello! My name is Duyen Jemima Bachu.
-                    Welcome to my personal webpage at the University of
-                    North Carolina at Charlotte.
+                    Hello! My name is Duyen Jemima Bachu. I am a Computer
+                    Science student at the University of North Carolina
+                    at Charlotte.
                 </p>
 
                 <p>
-                    I am a Computer Science student interested in technology
-                    and cybersecurity.
+                    This website is my personal webpage where I share
+                    information about myself, my academic journey, and
+                    the websites I have created during my time at UNC
+                    Charlotte.
                 </p>
             </section>
 
-            <section aria-labelledby="websites-heading">
-                <h2 id="websites-heading">My Websites</h2>
+            <section id="websites" aria-labelledby="websites-heading">
+                <h3 id="websites-heading">My Websites</h3>
 
-                <ul class="website-links">
-                    <li>
-                        <a href="itis3135/">
-                            Visit My ITIS 3135 Course Website
-                        </a>
-                    </li>
+                <p>
+                    You can visit my other websites using the link below:
+                </p>
 
+                <ul>
                     <li>
-                        <a href="https://duyen05jemima.github.io/">
-                            Visit My GitHub Pages Website
-                        </a>
-                    </li>
-
-                    <li>
-                        <a href="https://webpages.charlotte.edu/dbachu/">
-                            UNC Charlotte Personal Homepage
+                        <a href="https://www.charlotte.edu/">
+                            UNC Charlotte Official Website
                         </a>
                     </li>
                 </ul>
@@ -65,15 +223,15 @@
 
         <footer>
             <p>
-                Page designed by
                 <a href="../duyenjemimadesigns.com/index.html">
-                    Duyen Jemima Bachu Designs
+                    Designed by Duyen Jemima Bachu
                 </a>
-                &copy; 2026
             </p>
-        </footer>
 
+            <p>&copy; 2026 Duyen Jemima Bachu</p>
+        </footer>
     </div>
 
+    <script src="https://divonbriesen.github.io/teaching/tools/standards-check.js"></script>
 </body>
 </html>
