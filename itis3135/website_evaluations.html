@@ -1,32 +1,44 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-    
     <title>Duyen Bachu's Disco Bunny | ITIS3135 | Website Evaluations</title>
 
     <link rel="stylesheet" href="styles/default.css">
 
-    
-    
+    <!-- This link loads the favicon from the images folder. -->
+    <link rel="icon" href="images/favicon.ico" type="image/x-icon">
 
+    <!-- Accumulus validation script. -->
     <script src="https://lint.page/kit/4d0fe3.js" crossorigin="anonymous"></script>
 </head>
+
 <body>
 
-    <header class="site-header"><h1>Duyen Bachu's Disco Bunny | ITIS3135</h1><p class="tagline">Front-End Web Application Development</p><nav aria-label="Main navigation"><ul><li><a href="index.html">Home</a></li><li><a href="contract.html">Contract</a></li><li><a href="survey.html">Survey</a></li><li><a href="cards.html">Playing Cards</a></li><li><a href="inventory.html">Inventory</a></li><li><a href="documentation.html">Instructions</a></li><li><a href="product.html">Product Landing</a></li><li><a href="introduction.html">Introduction</a></li><li><a href="about.html">About</a></li><li><a href="website_evaluations.html">Website Evaluations</a></li></ul></nav><nav class="secondary" aria-label="Other sites"><ul><li><a href="../">Personal Home</a></li><li><a href="stuff/BaD%20PaGe%20!.htm">Crappy Page</a></li></ul></nav></header>
+    <!-- This div loads the shared header component so all course pages use the same navigation. -->
+    <div data-include="components/header.html"></div>
 
     <main>
         <h2>Website Evaluations</h2>
+
+        <figure>
+            <img src="images/disco-bunny.svg"
+                 alt="Illustrated Disco Bunny mascot wearing sunglasses"
+                 width="160"
+                 height="160">
+            <figcaption>Disco Bunny explores the principles of good website design.</figcaption>
+        </figure>
 
         <p>
             This page evaluates two websites using the four CRAP principles
             of design: Contrast, Repetition, Alignment, and Proximity.
             One website demonstrates effective design, while the other
             demonstrates design choices that can make a website difficult
-            to use.
+            to use. These principles help explain how visual design affects
+            the organization, readability, and usability of a website.
         </p>
 
         <section>
@@ -36,7 +48,11 @@
                 </a>
             </h3>
 
-            
+            <p>
+                Apple's website is an example of a clean and organized design.
+                Its product pages use simple layouts and consistent visual
+                elements to help visitors find information.
+            </p>
 
             <ul>
                 <li>
@@ -46,18 +62,21 @@
                     out from the surrounding space, making important content
                     easy to notice.
                 </li>
+
                 <li>
                     <strong>Repetition:</strong>
                     The website consistently uses similar fonts, navigation
                     styles, buttons, spacing, and product layouts. This makes
                     the different sections feel like parts of one website.
                 </li>
+
                 <li>
                     <strong>Alignment:</strong>
                     Text, images, and product sections follow a consistent
                     layout. The organized positioning makes the page look
                     balanced and easy to scan.
                 </li>
+
                 <li>
                     <strong>Proximity:</strong>
                     Related product images, descriptions, and links are
@@ -74,7 +93,12 @@
                 </a>
             </h3>
 
-            
+            <p>
+                LINGsCARS Museum demonstrates a much more visually crowded
+                design. Its bright colors, numerous images, and decorative
+                elements can make it harder for visitors to focus on
+                individual pieces of information.
+            </p>
 
             <ul>
                 <li>
@@ -84,18 +108,21 @@
                     so much of it that important information does not stand
                     out clearly.
                 </li>
+
                 <li>
                     <strong>Repetition:</strong>
                     Fonts, colors, images, and decorative elements do not
                     follow a consistent visual pattern. This makes the page
                     feel less unified.
                 </li>
+
                 <li>
                     <strong>Alignment:</strong>
                     Many elements appear crowded and scattered rather than
                     following a clear layout. This makes it harder to scan
-                    the page.
+                    the page and locate specific information.
                 </li>
+
                 <li>
                     <strong>Proximity:</strong>
                     Different types of information, images, and promotional
@@ -105,9 +132,11 @@
                 </li>
             </ul>
         </section>
+
     </main>
 
-    <footer class="site-footer"><nav aria-label="External profiles"><a href="https://webpages.charlotte.edu/dbachu/">Charlotte</a> · <a href="https://duyen05jemima.github.io/">GitHub Pages</a> · <a href="https://github.com/duyen05jemima">GitHub</a></nav><p>Designed by <a href="duyenjemimadesigns.com/">Duyen Jemima Bachu Designs</a> ©2026</p><!-- Add verified FCC certificate link here after earning it. --><p class="validation"><a data-validator="html" href="https://validator.w3.org/nu/">HTML Validation</a> · <a data-validator="css" href="https://jigsaw.w3.org/css-validator/">CSS Validation</a> · <a data-validator="wave" href="https://wave.webaim.org/">Accessibility Check</a></p></footer>
+    <!-- This div loads the shared footer component so all course pages use the same footer. -->
+    <div data-include="components/footer.html"></div>
 
     <script src="scripts/HTMLInclude.min.js"></script>
     <script src="https://divonbriesen.github.io/teaching/tools/standards-check.js" defer></script>

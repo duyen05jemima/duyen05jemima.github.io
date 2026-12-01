@@ -1,26 +1,38 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-    <title>Duyen Bachu's Disco Bunny | ITIS3135 | Product</title>
+    <title>Duyen Bachu's Disco Bunny | ITIS3135 | The Midnight Box</title>
 
+    <link rel="icon" href="images/favicon.ico" type="image/x-icon">
     <link rel="stylesheet" href="styles/default.css">
 
+    <!-- Accumulus script is placed last in the head as required. -->
     <script src="https://lint.page/kit/4d0fe3.js"></script>
 </head>
 
 <body>
 
-    <header class="site-header"><h1>Duyen Bachu's Disco Bunny | ITIS3135</h1><p class="tagline">Front-End Web Application Development</p><nav aria-label="Main navigation"><ul><li><a href="index.html">Home</a></li><li><a href="contract.html">Contract</a></li><li><a href="survey.html">Survey</a></li><li><a href="cards.html">Playing Cards</a></li><li><a href="inventory.html">Inventory</a></li><li><a href="documentation.html">Instructions</a></li><li><a href="product.html">Product Landing</a></li><li><a href="introduction.html">Introduction</a></li><li><a href="about.html">About</a></li><li><a href="website_evaluations.html">Website Evaluations</a></li></ul></nav><nav class="secondary" aria-label="Other sites"><ul><li><a href="../">Personal Home</a></li><li><a href="stuff/BaD%20PaGe%20!.htm">Crappy Page</a></li></ul></nav></header>
+    <!-- This div loads the shared header component to keep navigation consistent across course pages. -->
+    <div data-include="components/header.html"></div>
 
     <main class="wide">
 
         <h2>The Midnight Box</h2>
 
+        <!-- This header contains the product logo and navigation links for the product landing page. -->
         <header id="header">
-            <img id="header-img" src="images/disco-bunny.svg" alt="Disco Bunny Bakery logo: a bunny in sunglasses with a disco ball" width="200" height="200">
+
+            <img id="header-img"
+                 src="images/disco-bunny.svg"
+                 alt="Disco Bunny Bakery logo: a bunny in sunglasses with a disco ball"
+                 width="200"
+                 height="200">
+
+            <!-- The nav-bar ID and nav-link classes identify and style the product page navigation. -->
             <nav id="nav-bar" aria-label="Product page sections">
                 <ul>
                     <li><a class="nav-link" href="#features">Features</a></li>
@@ -28,100 +40,166 @@
                     <li><a class="nav-link" href="#pricing">Pricing</a></li>
                 </ul>
             </nav>
+
         </header>
 
+        <!-- The hero class styles the introductory product section. -->
         <section class="hero">
-            <h3>Six sparkling treats. One box. Every month.</h3>
+
+            <h3>Six Sparkling Treats. One Box. Every Month.</h3>
+
             <p class="lede">
                 The Midnight Box delivers a rotating set of Disco Bunny Bakery
                 favorites straight to your door, still glowing.
             </p>
-            <p><a class="button" href="#pricing">Pick your box</a></p>
+
+            <p><a class="button" href="#pricing">Pick Your Box</a></p>
+
         </section>
 
+        <!-- The features ID identifies the section describing product benefits. -->
         <section id="features">
+
             <h3>Features</h3>
+
+            <!-- The features class styles the list of product benefits. -->
             <ul class="features">
+
                 <li>
                     <span class="icon" aria-hidden="true">&#127856;</span>
-                    <strong>Baked to order</strong>
+                    <strong>Baked to Order</strong>
                     <p>Every box is baked the night before it ships.</p>
                 </li>
+
                 <li>
                     <span class="icon" aria-hidden="true">&#10024;</span>
-                    <strong>Glitter included</strong>
+                    <strong>Glitter Included</strong>
                     <p>Edible silver shimmer on every single treat.</p>
                 </li>
+
                 <li>
                     <span class="icon" aria-hidden="true">&#127925;</span>
-                    <strong>Playlist inside</strong>
+                    <strong>Playlist Inside</strong>
                     <p>A QR code unlocks the bunny's dance floor playlist.</p>
                 </li>
+
             </ul>
+
         </section>
 
+        <!-- The how-it-works ID identifies the section explaining the product process. -->
         <section id="how-it-works">
+
             <h3>How It Works</h3>
+
             <p>
                 Watch a short introductory title card. You choose a size, we bake,
                 and the bunny packs it with care.
             </p>
-            <video id="video" controls preload="metadata" src="media/midnight-box.mp4" width="640" height="360">
+
+            <!-- The video ID identifies the product demonstration video. -->
+            <video id="video"
+                   controls
+                   preload="metadata"
+                   src="media/midnight-box.mp4"
+                   width="640"
+                   height="360">
                 Your browser does not support the video tag.
                 The clip shows the words Disco Bunny Bakery and The Midnight Box
                 over a purple background.
-            </video><p>Video description: a silent title card reads “Disco Bunny Bakery” and “The Midnight Box.”</p>
+            </video>
+
+            <p>
+                Video description: a silent title card reads
+                "Disco Bunny Bakery" and "The Midnight Box."
+            </p>
+
         </section>
 
+        <!-- The pricing ID identifies the section containing the subscription options. -->
         <section id="pricing">
+
             <h3>Pricing</h3>
+
+            <!-- The pricing-tiers ID groups the three product options together. -->
             <div id="pricing-tiers">
+
+                <!-- The product class styles each subscription option. -->
                 <div class="product">
+
                     <h4 class="tier">Opening Act</h4>
                     <p class="price">$18</p>
+
                     <ul>
-                        <li>3 treats</li>
-                        <li>Monthly delivery</li>
-                        <li>Sparkle pack</li>
+                        <li>3 Treats</li>
+                        <li>Monthly Delivery</li>
+                        <li>Sparkle Pack</li>
                     </ul>
+
                     <a class="button" href="#form">Choose</a>
+
                 </div>
+
+                <!-- The featured class highlights the recommended subscription option. -->
                 <div class="product featured">
+
                     <h4 class="tier">Dance Floor</h4>
                     <p class="price">$32</p>
+
                     <ul>
-                        <li>6 treats</li>
-                        <li>Monthly delivery</li>
-                        <li>Sparkle pack</li>
-                        <li>Playlist QR code</li>
+                        <li>6 Treats</li>
+                        <li>Monthly Delivery</li>
+                        <li>Sparkle Pack</li>
+                        <li>Playlist QR Code</li>
                     </ul>
+
                     <a class="button" href="#form">Choose</a>
+
                 </div>
+
                 <div class="product">
+
                     <h4 class="tier">After Party</h4>
                     <p class="price">$55</p>
+
                     <ul>
-                        <li>12 treats</li>
-                        <li>Twice monthly delivery</li>
-                        <li>Sparkle pack</li>
-                        <li>Playlist QR code</li>
-                        <li>Sticker of the bunny</li>
+                        <li>12 Treats</li>
+                        <li>Twice Monthly Delivery</li>
+                        <li>Sparkle Pack</li>
+                        <li>Playlist QR Code</li>
+                        <li>Sticker of the Bunny</li>
                     </ul>
+
                     <a class="button" href="#form">Choose</a>
+
                 </div>
+
             </div>
+
         </section>
 
+        <!-- The form ID identifies the sample subscription form for this classroom demonstration. -->
         <form id="form" data-demo-form>
-            <label for="email">Get on the guest list. Enter a sample email for this classroom demonstration.</label>
-            <input id="email" name="email" type="email" placeholder="Enter your email address" autocomplete="email" required>
-            <br>
+
+            <label for="email">
+                Get on the guest list. Enter a sample email for this classroom demonstration.
+            </label>
+
+            <input id="email"
+                   name="email"
+                   type="email"
+                   placeholder="Enter your email address"
+                   autocomplete="email"
+                   required>
+
             <button id="submit" type="submit">Subscribe</button>
+
         </form>
 
     </main>
 
-    <footer class="site-footer"><nav aria-label="External profiles"><a href="https://webpages.charlotte.edu/dbachu/">Charlotte</a> · <a href="https://duyen05jemima.github.io/">GitHub Pages</a> · <a href="https://github.com/duyen05jemima">GitHub</a></nav><p>Designed by <a href="duyenjemimadesigns.com/">Duyen Jemima Bachu Designs</a> ©2026</p><!-- Add verified FCC certificate link here after earning it. --><p class="validation"><a data-validator="html" href="https://validator.w3.org/nu/">HTML Validation</a> · <a data-validator="css" href="https://jigsaw.w3.org/css-validator/">CSS Validation</a> · <a data-validator="wave" href="https://wave.webaim.org/">Accessibility Check</a></p></footer>
+    <!-- This div loads the shared footer component so all course pages use the same footer. -->
+    <div data-include="components/footer.html"></div>
 
     <script src="scripts/HTMLInclude.min.js"></script>
     <script src="https://divonbriesen.github.io/teaching/tools/standards-check.js" defer></script>

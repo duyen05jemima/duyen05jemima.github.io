@@ -1,0 +1,446 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <meta name="description"
+        content="Create an introduction webpage using the Introduction Form.">
+
+    <title>Duyen Bachu’s Disco Bunny | ITIS3135 | Introduction Form</title>
+
+    <link rel="stylesheet" href="styles/default.css">
+    <link rel="icon" href="images/favicon.ico" type="image/x-icon">
+
+    <!-- Accumulus validation script. -->
+    <script src="https://lint.page/kit/4d0fe3.js" crossorigin="anonymous"></script>
+</head>
+
+<body>
+
+    <!-- This div loads the shared header component. -->
+    <div data-include="components/header.html"></div>
+
+    <main id="main-content">
+        <h2>Introduction Form</h2>
+
+        <h3>Please Submit the Form Below.</h3>
+
+        <p>
+            Complete this form to create your own introduction webpage.
+            Fields marked with an asterisk are required.
+        </p>
+
+        <!-- This form collects the personal, academic, course, and profile information. -->
+        <form id="introduction-form">
+
+            <fieldset>
+                <legend>Personal Information</legend>
+
+                <label for="firstName">First Name *</label>
+                <input type="text" id="firstName" name="firstName"
+                    value="Duyen" placeholder="Enter your first name" required>
+
+                <label for="middleName">Middle Name or Initial (optional)</label>
+                <input type="text" id="middleName" name="middleName"
+                    value="Jemima" placeholder="Enter your middle name">
+
+                <label for="nickname">Nickname or Preferred Name (optional)</label>
+                <input type="text" id="nickname" name="nickname"
+                    value="DJ" placeholder="Enter your preferred name">
+
+                <label for="lastName">Last Name *</label>
+                <input type="text" id="lastName" name="lastName"
+                    value="Bachu" placeholder="Enter your last name" required>
+
+                <label for="acknowledgment">Acknowledgment Statement *</label>
+                <textarea id="acknowledgment" name="acknowledgment"
+                    placeholder="Enter your acknowledgment statement"
+                    required>I understand that this is a public document, and I won’t put anything here I wouldn’t want anyone to see.</textarea>
+
+                <label for="acknowledgmentDate">Acknowledgment Date *</label>
+                <input type="date" id="acknowledgmentDate"
+                    name="acknowledgmentDate" value="2026-08-25" required>
+
+                <label for="adjectives">Mascot Adjective *</label>
+                <input type="text" id="adjectives" name="adjectives"
+                    value="Disco" placeholder="Example: Happy" required>
+
+                <label for="animal">Mascot Animal *</label>
+                <input type="text" id="animal" name="animal"
+                    value="Bunny" placeholder="Example: Bunny" required>
+
+                <label for="prettyNameDivider">Name Divider *</label>
+                <input type="text" id="prettyNameDivider"
+                    name="prettyNameDivider" value="~"
+                    placeholder="Example: ~, |, ♥" required>
+            </fieldset>
+
+            <fieldset>
+                <legend>Picture Information</legend>
+
+                <p>
+                    Your Disco Bunny image will be displayed by default.
+                    You may upload your own picture to replace it.
+                </p>
+
+                <figure>
+                    <img id="image-preview"
+                        src="images/disco-bunny.svg"
+                        alt="Illustrated Disco Bunny mascot wearing sunglasses"
+                        width="160" height="160">
+                    <figcaption>Current default picture</figcaption>
+                </figure>
+
+                <label for="picture">Upload Your Own Picture (optional)</label>
+                <input type="file" id="picture" name="picture"
+                    accept="image/*">
+
+                <label for="pictureAlt">Picture Alternative Text *</label>
+                <input type="text" id="pictureAlt" name="pictureAlt"
+                    value="Illustrated Disco Bunny mascot wearing sunglasses"
+                    placeholder="Describe your picture" required>
+
+                <label for="caption">Picture Caption *</label>
+                <input type="text" id="caption" name="caption"
+                    value="Random Picture of me!!"
+                    placeholder="Write a caption for your picture" required>
+            </fieldset>
+
+            <fieldset>
+                <legend>Personal Statement and Background</legend>
+
+                <label for="personalStatement">Personal Statement *</label>
+                <textarea id="personalStatement" name="personalStatement"
+                    rows="5" placeholder="Tell us about yourself"
+                    required>Hi, my name is Duyen (you can call me DJ or Jemima), and I am a third-year student at UNC Charlotte. I am a Computer Science major with a concentration in Systems and Networks. Outside of school, I like to bake, play sports, and spend time with my friends.</textarea>
+
+                <label for="personalBackground">Personal Background *</label>
+                <textarea id="personalBackground" name="personalBackground"
+                    required>I was raised in Bengaluru, Karnataka, India, and moved to North Carolina six years ago.</textarea>
+
+                <label for="professionalBackground">Professional Background *</label>
+                <textarea id="professionalBackground"
+                    name="professionalBackground" required>None currently.</textarea>
+
+                <label for="academicBackground">Academic Background *</label>
+                <textarea id="academicBackground" name="academicBackground"
+                    required>I am currently pursuing a Bachelor's Degree in Computer Science.</textarea>
+
+                <label for="primaryWorkComputer">Primary Work Computer *</label>
+                <textarea id="primaryWorkComputer" name="primaryWorkComputer"
+                    required>Lenovo Slim 7 Pro X, Windows 11 25H2.</textarea>
+
+                <label for="primaryWorkLocation">Primary Work Location *</label>
+                <textarea id="primaryWorkLocation" name="primaryWorkLocation"
+                    required>Walis dorm.</textarea>
+
+                <label for="alternateComputerLocation">
+                    Backup Work Computer and Location *
+                </label>
+                <textarea id="alternateComputerLocation"
+                    name="alternateComputerLocation"
+                    required>None currently.</textarea>
+
+                <label for="interests">Interests and Hobbies *</label>
+                <textarea id="interests" name="interests"
+                    required>Baking, playing sports, and spending time with my friends.</textarea>
+            </fieldset>
+
+            <fieldset>
+                <legend>Courses I'm Taking, and Why</legend>
+
+                <p>
+                    Add or remove courses using the buttons. Each course
+                    requires a department, course number, course name,
+                    and reason for taking it.
+                </p>
+
+                <!-- This div contains all course-entry divs. -->
+                <!-- The course-entry class styles each course and JavaScript uses it to collect course information. -->
+                <div id="courses-container">
+
+                    <div class="course-entry">
+                        <h4>Course 1</h4>
+
+                        <label>Department *
+                            <input type="text" name="department"
+                                value="ITIS" placeholder="Example: ITIS"
+                                required>
+                        </label>
+
+                        <label>Course Number *
+                            <input type="text" name="courseNumber"
+                                value="3135" placeholder="Example: 3135"
+                                required>
+                        </label>
+
+                        <label>Course Name *
+                            <input type="text" name="courseTitle"
+                                value="Front-End Web App Development"
+                                placeholder="Enter course name" required>
+                        </label>
+
+                        <label>Reason for Taking *
+                            <textarea name="reasonForTaking"
+                                placeholder="Why are you taking this course?"
+                                required>To get more experience with web development.</textarea>
+                        </label>
+                    </div>
+
+                    <div class="course-entry">
+                        <h4>Course 2</h4>
+
+                        <label>Department *
+                            <input type="text" name="department"
+                                value="ITCS" required>
+                        </label>
+
+                        <label>Course Number *
+                            <input type="text" name="courseNumber"
+                                value="3153" required>
+                        </label>
+
+                        <label>Course Name *
+                            <input type="text" name="courseTitle"
+                                value="Intro Artificial Intelligence" required>
+                        </label>
+
+                        <label>Reason for Taking *
+                            <textarea name="reasonForTaking"
+                                required>To learn more about AI.</textarea>
+                        </label>
+
+                        <button type="button" class="remove-course">
+                            Remove Course
+                        </button>
+                    </div>
+
+                    <div class="course-entry">
+                        <h4>Course 3</h4>
+
+                        <label>Department *
+                            <input type="text" name="department"
+                                value="ITIS" required>
+                        </label>
+
+                        <label>Course Number *
+                            <input type="text" name="courseNumber"
+                                value="4246" required>
+                        </label>
+
+                        <label>Course Name *
+                            <input type="text" name="courseTitle"
+                                value="Competitive Cyber Defense" required>
+                        </label>
+
+                        <label>Reason for Taking *
+                            <textarea name="reasonForTaking"
+                                required>To gain more knowledge about cybersecurity.</textarea>
+                        </label>
+
+                        <button type="button" class="remove-course">
+                            Remove Course
+                        </button>
+                    </div>
+
+                    <div class="course-entry">
+                        <h4>Course 4</h4>
+
+                        <label>Department *
+                            <input type="text" name="department"
+                                value="ITIS" required>
+                        </label>
+
+                        <label>Course Number *
+                            <input type="text" name="courseNumber"
+                                value="4166" required>
+                        </label>
+
+                        <label>Course Name *
+                            <input type="text" name="courseTitle"
+                                value="Backend Application Development" required>
+                        </label>
+
+                        <label>Reason for Taking *
+                            <textarea name="reasonForTaking"
+                                required>To learn about backend development.</textarea>
+                        </label>
+
+                        <button type="button" class="remove-course">
+                            Remove Course
+                        </button>
+                    </div>
+
+                    <div class="course-entry">
+                        <h4>Course 5</h4>
+
+                        <label>Department *
+                            <input type="text" name="department"
+                                value="STAT" required>
+                        </label>
+
+                        <label>Course Number *
+                            <input type="text" name="courseNumber"
+                                value="3110" required>
+                        </label>
+
+                        <label>Course Name *
+                            <input type="text" name="courseTitle"
+                                value="Applied Regression" required>
+                        </label>
+
+                        <label>Reason for Taking *
+                            <textarea name="reasonForTaking"
+                                required>Required to fulfill mathematics minor requirements.</textarea>
+                        </label>
+
+                        <button type="button" class="remove-course">
+                            Remove Course
+                        </button>
+                    </div>
+
+                    <div class="course-entry">
+                        <h4>Course 6</h4>
+
+                        <label>Department *
+                            <input type="text" name="department"
+                                value="ITSC" required>
+                        </label>
+
+                        <label>Course Number *
+                            <input type="text" name="courseNumber"
+                                value="4155" required>
+                        </label>
+
+                        <label>Course Name *
+                            <input type="text" name="courseTitle"
+                                value="Software Development Projects" required>
+                        </label>
+
+                        <label>Reason for Taking *
+                            <textarea name="reasonForTaking"
+                                required>To gain more team project experience and complete projects that I can include in my resume.</textarea>
+                        </label>
+
+                        <button type="button" class="remove-course">
+                            Remove Course
+                        </button>
+                    </div>
+
+                </div>
+
+                <button type="button" id="add-course">
+                    Add Another Course
+                </button>
+            </fieldset>
+
+            <fieldset>
+                <legend>Quote and Additional Information</legend>
+
+                <label for="quote">Favorite Quote *</label>
+                <textarea id="quote" name="quote" required>“We loved because he first loved us.”</textarea>
+
+                <label for="quoteAuthor">Quote Author *</label>
+                <input type="text" id="quoteAuthor" name="quoteAuthor"
+                    value="1 John 4:19" required>
+
+                <label for="funnyItem">Funny or Interesting Item (optional)</label>
+                <textarea id="funnyItem" name="funnyItem">I can wiggle my ears and move each of my eyes individually.</textarea>
+
+                <label for="somethingToShare">Something I Would Like to Share (optional)</label>
+                <textarea id="somethingToShare" name="somethingToShare"
+                    placeholder="Anything else you would like to share"></textarea>
+            </fieldset>
+
+            <fieldset>
+                <legend>Footer Links</legend>
+
+                <p>Enter the label and URL for each of your profile links.</p>
+
+                <label for="linkLabel1">Link 1 Label *</label>
+                <input type="text" id="linkLabel1" name="linkLabel1"
+                    value="CLT Web" required>
+                <label for="linkUrl1">Link 1 URL *</label>
+                <input type="url" id="linkUrl1" name="linkUrl1"
+                    value="https://webpages.charlotte.edu/dbachu/" required>
+
+                <label for="linkLabel2">Link 2 Label *</label>
+                <input type="text" id="linkLabel2" name="linkLabel2"
+                    value="GitHub.io" required>
+                <label for="linkUrl2">Link 2 URL *</label>
+                <input type="url" id="linkUrl2" name="linkUrl2"
+                    value="https://duyen05jemima.github.io/" required>
+
+                <label for="linkLabel3">Link 3 Label *</label>
+                <input type="text" id="linkLabel3" name="linkLabel3"
+                    value="GitHub" required>
+                <label for="linkUrl3">Link 3 URL *</label>
+                <input type="url" id="linkUrl3" name="linkUrl3"
+                    value="https://github.com/duyen05jemima" required>
+
+                <label for="linkLabel4">Link 4 Label *</label>
+                <input type="text" id="linkLabel4" name="linkLabel4"
+                    value="freeCodeCamp" required>
+                <label for="linkUrl4">Link 4 URL *</label>
+                <input type="url" id="linkUrl4" name="linkUrl4"
+                    value="https://www.freecodecamp.org/dbachu" required>
+
+                <label for="linkLabel5">Link 5 Label *</label>
+                <input type="text" id="linkLabel5" name="linkLabel5"
+                    value="Codecademy" required>
+                <label for="linkUrl5">Link 5 URL *</label>
+                <input type="url" id="linkUrl5" name="linkUrl5"
+                    value="https://www.codecademy.com/profiles/dbachu" required>
+
+                <label for="linkLabel6">Link 6 Label *</label>
+                <input type="text" id="linkLabel6" name="linkLabel6"
+                    value="LinkedIn" required>
+                <label for="linkUrl6">Link 6 URL *</label>
+                <input type="url" id="linkUrl6" name="linkUrl6"
+                    value="https://www.linkedin.com/in/duyen-bachu-9570a33b0/"
+                    required>
+            </fieldset>
+
+            <p>* Required fields</p>
+
+            <!-- This div groups the form buttons and uses the form-buttons class for layout. -->
+            <div class="form-buttons">
+                <!-- M12 buttons -->
+                <button type="submit">Submit</button>
+                <button type="reset">Reset</button>
+                <button type="button" id="clear-form">Clear</button>
+
+                <!-- M13 buttons generate HTML, JSON, and XML representations. -->
+                <button type="button" id="generate-html">Generate HTML</button>
+                <button type="button" id="generate-json">Generate JSON</button>
+                <button type="button" id="generate-xml">Generate XML</button>
+            </div>
+
+        </form>
+
+        <!-- This section displays generated code without replacing the form. -->
+        <section id="generated-output" aria-live="polite">
+            <h3>Generated Output</h3>
+
+            <p>
+                Use the buttons above to generate HTML, JSON, or XML
+                from your current form information.
+            </p>
+
+            <!-- This div is where JavaScript adds the generated text areas. -->
+            <div id="output-container"></div>
+        </section>
+
+    </main>
+
+    <!-- This div loads the shared footer component. -->
+    <div data-include="components/footer.html"></div>
+
+    <script src="scripts/HTMLInclude.min.js"></script>
+    <script src="scripts/introduction.js"></script>
+    <script src="https://divonbriesen.github.io/teaching/tools/standards-check.js" defer></script>
+
+</body>
+</html>

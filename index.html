@@ -27,10 +27,6 @@
             line-height: 1.6;
         }
 
-        /*
-            This div groups the page content and keeps the layout
-            organized. The page-wrapper ID identifies this container.
-        */
         #page-wrapper {
             margin: 0 auto;
             /* White background separates the content from the page background. */
@@ -48,20 +44,14 @@
             border-radius: 10px;
         }
 
-        /*
-            The page-title class gives the main heading its own
-            font and allows its size to change on smaller screens.
-        */
+        /* The page-title class gives the main heading its own font and responsive size. */
         .page-title {
             margin: 0;
             font-size: 2.2rem;
             font-family: Georgia, "Times New Roman", serif;
         }
 
-        /*
-            The site-logo class controls the size and spacing
-            of the decorative inline SVG logo.
-        */
+        /* The site-logo class controls the size and spacing of the decorative SVG logo. */
         .site-logo {
             width: 65px;
             height: 65px;
@@ -161,10 +151,14 @@
 </head>
 
 <body>
+    <!-- This div groups the webpage content into one container to control its width, spacing, and background. The page-wrapper ID identifies this container. -->
     <div id="page-wrapper">
+
         <header>
+            <!-- The page-title class styles the main heading consistently. -->
             <h1 class="page-title">Duyen Jemima Bachu</h1>
 
+            <!-- The site-logo class controls the size and spacing of the SVG logo. -->
             <svg class="site-logo"
                 xmlns="http://www.w3.org/2000/svg"
                 viewBox="0 0 70 70"
@@ -184,8 +178,10 @@
             <a href="itis3135/">ITIS 3135</a>
         </nav>
 
+        <!-- The home ID provides a navigation target for the Home link. -->
         <main id="home">
             <section aria-labelledby="welcome-heading">
+                <!-- The welcome-heading ID identifies the heading for this section. -->
                 <h2 id="welcome-heading">
                     Welcome to My Personal Webpage!
                 </h2>
@@ -204,7 +200,9 @@
                 </p>
             </section>
 
+            <!-- The websites ID provides a navigation target for the My Websites link. -->
             <section id="websites" aria-labelledby="websites-heading">
+                <!-- The websites-heading ID identifies this section's heading. -->
                 <h3 id="websites-heading">My Websites</h3>
 
                 <p>
@@ -230,6 +228,7 @@
 
             <p>&copy; 2026 Duyen Jemima Bachu</p>
         </footer>
+
     </div>
 
     <script src="https://divonbriesen.github.io/teaching/tools/standards-check.js"></script>

@@ -5,19 +5,25 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-    <title>Duyen Jemima Bachu | ITIS 3135</title>
+    <title>Duyen Bachu's Disco Bunny | ITIS3135 | Welcome</title>
 
+    <link rel="icon" href="images/favicon.ico" type="image/x-icon">
     <link rel="stylesheet" href="styles/default.css">
 
+    <!-- Accumulus script is placed last in the head as required. -->
     <script src="https://lint.page/kit/4d0fe3.js" crossorigin="anonymous"></script>
 </head>
 
 <body>
 
+    <!-- This div loads the shared header component so all course pages use consistent navigation. -->
     <div data-include="components/header.html"></div>
 
     <main>
+
+        <!-- The home section ID identifies the main welcome section. -->
         <section id="home">
+
             <h2>Welcome</h2>
 
             <p>
@@ -26,20 +32,33 @@
                 in Front-End Web Application Development.
             </p>
 
+            <!-- This image displays the Disco Bunny mascot and gives the homepage a visual identity. -->
+            <figure>
+                <img src="images/disco-bunny.svg"
+                     alt="Disco Bunny mascot wearing sunglasses"
+                     width="200"
+                     height="200">
+                <figcaption>Welcome to the Disco Bunny Bakery!</figcaption>
+            </figure>
+
             <p>
                 Throughout this course, I will be creating
                 different websites and projects using HTML,
                 CSS, JavaScript, and various web development tools.
             </p>
 
-            <h3>My FreeCodeCamp Projects</h3>
+        </section>
+
+        <!-- This section introduces the themed course projects. -->
+        <section id="projects">
+
+            <h2>My FreeCodeCamp Projects</h2>
 
             <p>
-                Explore my Responsive Web Design certification
-                projects using the navigation menu. Every project
-                shares one theme: <strong>Disco Bunny Bakery</strong>,
-                a late-night bakery where every treat comes with a
-                little sparkle.
+                Explore my Responsive Web Design practice projects
+                using the navigation menu. Every project shares one
+                theme: <strong>Disco Bunny Bakery</strong>, a late-night
+                bakery where every treat comes with a little sparkle.
             </p>
 
             <ul>
@@ -50,18 +69,31 @@
                 <li><a href="product.html">Product</a></li>
             </ul>
 
-            <h3>Explore My Other Course Pages</h3>
+        </section>
+
+        <!-- This section groups links to the other course assignments. -->
+        <section id="course-pages">
+
+            <h2>Explore My Other Course Pages</h2>
+
+            <p>
+                Visit the other pages on my course website to learn
+                more about my background, assignments, and course work.
+            </p>
 
             <ul>
                 <li><a href="introduction.html">Introduction</a></li>
+                <li><a href="introduction_form.html">Introduction Form</a></li>
                 <li><a href="about.html">About</a></li>
                 <li><a href="website_evaluations.html">Website Evaluations</a></li>
-                <li><a href="pictures.html">Everything Pictures</a></li>
-                <li><a href="contract.html">Contract</a></li>
+                <li><a href="contract.html">Course Contract</a></li>
             </ul>
+
         </section>
+
     </main>
 
+    <!-- This div loads the shared footer component so all course pages use the same footer. -->
     <div data-include="components/footer.html"></div>
 
     <script src="scripts/HTMLInclude.min.js"></script>

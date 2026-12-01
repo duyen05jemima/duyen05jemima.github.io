@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -8,16 +9,30 @@
 
     <link rel="stylesheet" href="styles/default.css">
 
-    <script src="https://lint.page/kit/4d0fe3.js"></script>
+    <!-- This link loads the favicon from the images folder. -->
+    <link rel="icon" href="images/favicon.ico" type="image/x-icon">
+
+    <!-- Accumulus validation script. -->
+    <script src="https://lint.page/kit/4d0fe3.js" crossorigin="anonymous"></script>
 </head>
 
 <body>
 
-    <header class="site-header"><h1>Duyen Bachu's Disco Bunny | ITIS3135</h1><p class="tagline">Front-End Web Application Development</p><nav aria-label="Main navigation"><ul><li><a href="index.html">Home</a></li><li><a href="contract.html">Contract</a></li><li><a href="survey.html">Survey</a></li><li><a href="cards.html">Playing Cards</a></li><li><a href="inventory.html">Inventory</a></li><li><a href="documentation.html">Instructions</a></li><li><a href="product.html">Product Landing</a></li><li><a href="introduction.html">Introduction</a></li><li><a href="about.html">About</a></li><li><a href="website_evaluations.html">Website Evaluations</a></li></ul></nav><nav class="secondary" aria-label="Other sites"><ul><li><a href="../">Personal Home</a></li><li><a href="stuff/BaD%20PaGe%20!.htm">Crappy Page</a></li></ul></nav></header>
+    <!-- This div loads the shared header component for consistent navigation. -->
+    <div data-include="components/header.html"></div>
 
     <main>
+        <!-- The course-about class groups the About page content for consistent styling. -->
         <section class="course-about">
             <h2>About</h2>
+
+            <figure>
+                <img src="images/disco-bunny.svg"
+                     alt="Illustrated Disco Bunny mascot wearing sunglasses"
+                     width="160"
+                     height="160">
+                <figcaption>Disco Bunny, the mascot for this course website.</figcaption>
+            </figure>
 
             <p>
                 This page is built in part to demonstrate work for the
@@ -33,46 +48,85 @@
                 This course seeks to provide students relevant experience
                 in front-end web application development by building
                 multiple websites using a variety of tools and techniques.
+                Throughout the semester, students practice HTML, CSS,
+                website organization, validation, and accessibility.
             </p>
 
             <h3>Tools Used in This Course</h3>
 
             <ul>
-                <li>VS Code</li>
+                <li>Visual Studio Code (VS Code)</li>
                 <li>Emmet within VS Code</li>
                 <li>SFTP via FileZilla</li>
                 <li>Git via GitHub Desktop and GitHub.com</li>
-                <li>Various browser tools</li>
+                <li>Various browser developer tools</li>
                 <li>The Accumulus Validator</li>
+                <li>HTML and CSS validation tools</li>
             </ul>
 
             <h3>Websites and Projects</h3>
 
             <p>
                 The sites students will build, and which this page links
-                to, should include:
+                to, should include the following projects:
             </p>
 
             <ul>
-                <li>A personal home portfolio</li>
-                <li>This course site</li>
                 <li>
-                    A design firm site - representing a
-                    fictitious/aspirational design or consulting firm
-                    for the student and named after them.
+                    A personal home portfolio for presenting the student's
+                    background, interests, and work.
                 </li>
+
                 <li>
-                    A Crappy page - intended to do all the bad things,
-                    so as to avoid them anywhere else.
+                    A course website containing assignments and projects
+                    completed throughout ITIS 3135.
                 </li>
-                <li>A whimsical product company</li>
-                <li>A student/colleague/peer management tool</li>
+
+                <li>
+                    A design firm website representing a fictitious or
+                    aspirational design or consulting firm named after
+                    the student.
+                </li>
+
+                <li>
+                    A Crappy Page intentionally demonstrating poor web
+                    design practices so students can learn what to avoid.
+                </li>
+
+                <li>
+                    A whimsical product company website featuring a
+                    creative product and its information.
+                </li>
+
+                <li>
+                    A student, colleague, or peer management tool for
+                    organizing information and activities.
+                </li>
+
+                <li>
+                    A client project website developed to meet a client's
+                    needs and requirements.
+                </li>
+            </ul>
+
+            <h3>Later Course Projects</h3>
+
+            <p>
+                Later projects provide opportunities to apply the skills
+                learned earlier in the semester to more detailed and
+                practical website development tasks.
+            </p>
+
+            <ul>
+                <li>A Crappy Page project</li>
+                <li>A whimsical product company project</li>
                 <li>A client project website</li>
             </ul>
         </section>
     </main>
 
-    <footer class="site-footer"><nav aria-label="External profiles"><a href="https://webpages.charlotte.edu/dbachu/">Charlotte</a> · <a href="https://duyen05jemima.github.io/">GitHub Pages</a> · <a href="https://github.com/duyen05jemima">GitHub</a></nav><p>Designed by <a href="duyenjemimadesigns.com/">Duyen Jemima Bachu Designs</a> ©2026</p><!-- Add verified FCC certificate link here after earning it. --><p class="validation"><a data-validator="html" href="https://validator.w3.org/nu/">HTML Validation</a> · <a data-validator="css" href="https://jigsaw.w3.org/css-validator/">CSS Validation</a> · <a data-validator="wave" href="https://wave.webaim.org/">Accessibility Check</a></p></footer>
+    <!-- This div loads the shared footer component for consistent profile links and validation links. -->
+    <div data-include="components/footer.html"></div>
 
     <script src="scripts/HTMLInclude.min.js"></script>
     <script src="https://divonbriesen.github.io/teaching/tools/standards-check.js" defer></script>

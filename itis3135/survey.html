@@ -1,59 +1,119 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-    <title>Duyen Bachu's Disco Bunny | ITIS3135 | Survey</title>
+    <title>Duyen Bachu's Disco Bunny | ITIS3135 | Disco Bunny Bakery Taste-Test Survey</title>
 
     <link rel="stylesheet" href="styles/default.css">
+    <link rel="icon" href="images/favicon.ico" type="image/x-icon">
 
+    <!-- Accumulus validation script must be last in the head. -->
     <script src="https://lint.page/kit/4d0fe3.js"></script>
 </head>
 
 <body>
 
-    <header class="site-header"><h1>Duyen Bachu's Disco Bunny | ITIS3135</h1><p class="tagline">Front-End Web Application Development</p><nav aria-label="Main navigation"><ul><li><a href="index.html">Home</a></li><li><a href="contract.html">Contract</a></li><li><a href="survey.html">Survey</a></li><li><a href="cards.html">Playing Cards</a></li><li><a href="inventory.html">Inventory</a></li><li><a href="documentation.html">Instructions</a></li><li><a href="product.html">Product Landing</a></li><li><a href="introduction.html">Introduction</a></li><li><a href="about.html">About</a></li><li><a href="website_evaluations.html">Website Evaluations</a></li></ul></nav><nav class="secondary" aria-label="Other sites"><ul><li><a href="../">Personal Home</a></li><li><a href="stuff/BaD%20PaGe%20!.htm">Crappy Page</a></li></ul></nav></header>
+    <!-- The site-header class styles the shared header, tagline, and navigation. -->
+    <header class="site-header">
+
+        <h1>Duyen Bachu's Disco Bunny | ITIS3135</h1>
+
+        <p class="tagline">
+            <em>Front-End Web Application Development</em>
+        </p>
+
+        <nav aria-label="Main navigation">
+            <ul>
+                <li><a href="index.html">Home</a></li>
+                <li><a href="contract.html">Contract</a></li>
+                <li><a href="survey.html">Survey</a></li>
+                <li><a href="cards.html">Playing Cards</a></li>
+                <li><a href="inventory.html">Inventory</a></li>
+                <li><a href="documentation.html">Instructions</a></li>
+                <li><a href="product.html">Product Landing</a></li>
+                <li><a href="introduction.html">Introduction</a></li>
+                <li><a href="about.html">About</a></li>
+                <li><a href="website_evaluations.html">Website Evaluations</a></li>
+            </ul>
+        </nav>
+
+        <nav class="secondary" aria-label="Other sites">
+            <ul>
+                <li><a href="../">Personal Home</a></li>
+                <li><a href="stuff/BaD%20PaGe%20!.htm">Crappy Page</a></li>
+            </ul>
+        </nav>
+
+    </header>
 
     <main>
 
-        <h2 id="title">Disco Bunny Bakery Taste-Test Survey</h2>
+        <h2>Disco Bunny Bakery Taste-Test Survey</h2>
 
-        <p id="description" class="lede">
+        <!-- This figure displays the Disco Bunny mascot and gives the survey a visual identity. -->
+        <figure>
+            <img src="images/disco-bunny.svg"
+                 alt="Disco Bunny mascot wearing sunglasses"
+                 width="150"
+                 height="150">
+            <figcaption>Help Disco Bunny choose the next bakery treat!</figcaption>
+        </figure>
+
+        <!-- The lede class highlights the introductory paragraph of the survey. -->
+        <p class="lede">
             Help the Disco Bunny pick the next treat to hit the dance floor.
             Tell us a little about yourself and what you like to eat after
-            midnight. Fields marked required must be filled in. This is a classroom demonstration; do not enter real personal information.
+            midnight. Fields marked required must be filled in. This is a
+            classroom demonstration; do not enter real personal information.
         </p>
 
+        <!-- The survey-form ID identifies the form for styling and interaction. -->
         <form id="survey-form" data-demo-form>
 
             <fieldset>
-                <legend>About you</legend>
+                <legend>About You</legend>
 
-                <label id="name-label" for="name">Full name (required)</label>
-                <input id="name" name="name" type="text" placeholder="Enter your full name" autocomplete="name" required>
+                <label id="name-label" for="name">Full Name (Required)</label>
+                <input id="name" name="name" type="text"
+                       placeholder="Enter your full name"
+                       autocomplete="name" required>
 
-                <label id="preferred-label" for="preferred-name">Preferred name</label>
-                <input id="preferred-name" name="preferred-name" type="text" placeholder="What should we call you?" autocomplete="nickname">
+                <label id="preferred-label" for="preferred-name">Preferred Name</label>
+                <input id="preferred-name" name="preferred-name"
+                       type="text"
+                       placeholder="What should we call you?"
+                       autocomplete="nickname">
 
-                <label id="email-label" for="email">Email (required)</label>
-                <input id="email" name="email" type="email" placeholder="you@example.com" autocomplete="email" required>
+                <label id="email-label" for="email">Email (Required)</label>
+                <input id="email" name="email" type="email"
+                       placeholder="you@example.com"
+                       autocomplete="email" required>
 
-                <label id="phone-label" for="phone">Phone (optional)</label>
-                <input id="phone" name="phone" type="tel" placeholder="704-555-0123" autocomplete="tel">
+                <label id="phone-label" for="phone">Phone (Optional)</label>
+                <input id="phone" name="phone" type="tel"
+                       placeholder="704-555-0123"
+                       autocomplete="tel">
 
-                <label id="number-label" for="number">Age (optional)</label>
-                <input id="number" name="age" type="number" min="10" max="120" placeholder="Age">
+                <label id="number-label" for="number">Age (Optional)</label>
+                <input id="number" name="age" type="number"
+                       min="10" max="120" placeholder="Age">
+
+                <!-- The hint class styles the explanatory age-range text. -->
                 <p class="hint">Enter a number between 10 and 120.</p>
 
-                <label id="mascot-label" for="mascot">Your own mascot (optional)</label>
-                <input id="mascot" name="mascot" type="text" placeholder="e.g. Disco Bunny">
+                <label id="mascot-label" for="mascot">Your Own Mascot (Optional)</label>
+                <input id="mascot" name="mascot" type="text"
+                       placeholder="e.g. Disco Bunny">
+
             </fieldset>
 
             <fieldset>
-                <legend>Your taste</legend>
+                <legend>Your Taste</legend>
 
-                <label for="dropdown">Which treat should we bake next? (required)</label>
+                <label for="dropdown">Which Treat Should We Bake Next? (Required)</label>
                 <select id="dropdown" name="treat" required>
                     <option value="" disabled selected>Select a treat</option>
                     <option value="cupcake">Mirror-Ball Cupcake</option>
@@ -64,36 +124,105 @@
                     <option value="cake">Velvet Rope Cake</option>
                 </select>
 
-                <label for="pickup-date">Preferred pickup date</label>
+                <label for="pickup-date">Preferred Pickup Date</label>
                 <input id="pickup-date" name="pickup-date" type="date">
+
             </fieldset>
 
             <fieldset>
-                <legend>How often do you eat dessert after dark?</legend>
-                <label><input type="radio" name="frequency" value="never" checked> Never, I sleep</label>
-                <label><input type="radio" name="frequency" value="sometimes"> Sometimes</label>
-                <label><input type="radio" name="frequency" value="weekly"> Every weekend</label>
-                <label><input type="radio" name="frequency" value="nightly"> Every single night</label>
+                <legend>How Often Do You Eat Dessert After Dark?</legend>
+
+                <label>
+                    <input type="radio" name="frequency" value="never" checked>
+                    Never, I Sleep
+                </label>
+
+                <label>
+                    <input type="radio" name="frequency" value="sometimes">
+                    Sometimes
+                </label>
+
+                <label>
+                    <input type="radio" name="frequency" value="weekly">
+                    Every Weekend
+                </label>
+
+                <label>
+                    <input type="radio" name="frequency" value="nightly">
+                    Every Single Night
+                </label>
+
             </fieldset>
 
             <fieldset>
-                <legend>Which flavors make you want to dance? (choose any)</legend>
-                <label><input type="checkbox" name="flavors" value="vanilla"> Vanilla bean</label>
-                <label><input type="checkbox" name="flavors" value="chocolate"> Dark chocolate</label>
-                <label><input type="checkbox" name="flavors" value="strawberry"> Strawberry</label>
-                <label><input type="checkbox" name="flavors" value="lemon"> Lemon</label>
-                <label><input type="checkbox" name="flavors" value="cinnamon"> Cinnamon</label>
+                <legend>Which Flavors Make You Want to Dance? (Choose Any)</legend>
+
+                <label>
+                    <input type="checkbox" name="flavors" value="vanilla">
+                    Vanilla Bean
+                </label>
+
+                <label>
+                    <input type="checkbox" name="flavors" value="chocolate">
+                    Dark Chocolate
+                </label>
+
+                <label>
+                    <input type="checkbox" name="flavors" value="strawberry">
+                    Strawberry
+                </label>
+
+                <label>
+                    <input type="checkbox" name="flavors" value="lemon">
+                    Lemon
+                </label>
+
+                <label>
+                    <input type="checkbox" name="flavors" value="cinnamon">
+                    Cinnamon
+                </label>
+
             </fieldset>
 
-            <label for="comments">Anything else we should know?</label>
-            <textarea id="comments" name="comments" rows="5" placeholder="Allergies, wild ideas, song requests..."></textarea>
+            <label for="comments">Anything Else We Should Know?</label>
+            <textarea id="comments" name="comments" rows="5"
+                      placeholder="Allergies, wild ideas, song requests..."></textarea>
 
-            <p><button id="submit" type="submit">Send to the Bunny</button></p>
+            <p>
+                <button id="submit" type="submit">Send to the Bunny</button>
+            </p>
+
         </form>
 
     </main>
 
-    <footer class="site-footer"><nav aria-label="External profiles"><a href="https://webpages.charlotte.edu/dbachu/">Charlotte</a> · <a href="https://duyen05jemima.github.io/">GitHub Pages</a> · <a href="https://github.com/duyen05jemima">GitHub</a></nav><p>Designed by <a href="duyenjemimadesigns.com/">Duyen Jemima Bachu Designs</a> ©2026</p><!-- Add verified FCC certificate link here after earning it. --><p class="validation"><a data-validator="html" href="https://validator.w3.org/nu/">HTML Validation</a> · <a data-validator="css" href="https://jigsaw.w3.org/css-validator/">CSS Validation</a> · <a data-validator="wave" href="https://wave.webaim.org/">Accessibility Check</a></p></footer>
+    <!-- The site-footer class styles the footer, designer credit, and validation links. -->
+    <footer class="site-footer">
+
+        <nav aria-label="External profiles">
+            <a href="https://webpages.charlotte.edu/dbachu/">Charlotte</a> ·
+            <a href="https://duyen05jemima.github.io/">GitHub Pages</a> ·
+            <a href="https://github.com/duyen05jemima">GitHub</a>
+        </nav>
+
+        <p>
+            Designed by
+            <a href="https://duyenjemimadesigns.com/">Duyen Jemima Bachu Designs</a>
+            ©2026
+        </p>
+
+        <!-- This statement describes practice work without claiming an unearned certification. -->
+        <p>
+            Completed Responsive Web Design practice projects through freeCodeCamp.
+        </p>
+
+        <p class="validation">
+            <a data-validator="html" href="https://validator.w3.org/nu/">HTML Validation</a> ·
+            <a data-validator="css" href="https://jigsaw.w3.org/css-validator/">CSS Validation</a> ·
+            <a data-validator="wave" href="https://wave.webaim.org/">Accessibility Check</a>
+        </p>
+
+    </footer>
 
     <script src="scripts/HTMLInclude.min.js"></script>
     <script src="https://divonbriesen.github.io/teaching/tools/standards-check.js" defer></script>
