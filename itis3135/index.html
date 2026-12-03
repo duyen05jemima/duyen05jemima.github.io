@@ -1,84 +1,87 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
+    <meta name="description"
+        content="Duyen Bachu's ITIS 3135 course website featuring the Disco Bunny Bakery theme, web development projects, and course assignments.">
+
     <title>Duyen Bachu's Disco Bunny | ITIS3135 | Welcome</title>
 
     <link rel="icon" href="images/favicon.ico" type="image/x-icon">
     <link rel="stylesheet" href="styles/default.css">
 
-    <!-- Accumulus script is placed last in the head as required. -->
-    <script src="https://lint.page/kit/4d0fe3.js" crossorigin="anonymous"></script>
+    <script src="https://lint.page/kit/4d0fe3.js"
+        crossorigin="anonymous"></script>
 </head>
 
 <body>
 
-    <!-- This div loads the shared header component so all course pages use consistent navigation. -->
+    <!-- Shared course website header and navigation. -->
     <div data-include="components/header.html"></div>
 
-    <main>
+    <!-- Main homepage content. -->
+    <main id="main-content">
 
-        <!-- The home section ID identifies the main welcome section. -->
-        <section id="home">
-
-            <h2>Welcome</h2>
+        <!-- Welcome introduction and course website mascot. -->
+        <section id="home" aria-labelledby="home-heading">
+            <h2 id="home-heading">Welcome</h2>
 
             <p>
                 Welcome to my ITIS 3135 course website!
-                This website showcases my work and learning
-                in Front-End Web Application Development.
+                I am Duyen Bachu, and this website showcases my
+                learning, assignments, and projects in
+                Front-End Web Application Development at UNC Charlotte.
             </p>
 
-            <!-- This image displays the Disco Bunny mascot and gives the homepage a visual identity. -->
             <figure>
-                <img src="images/disco-bunny.svg"
-                     alt="Disco Bunny mascot wearing sunglasses"
-                     width="200"
-                     height="200">
-                <figcaption>Welcome to the Disco Bunny Bakery!</figcaption>
+                <img
+                    src="images/bunny.png"
+                    alt="White bunny mascot with bows on its ears"
+                    width="200"
+                    height="200"
+                >
+                <figcaption>
+                    Welcome to the Disco Bunny Bakery!
+                </figcaption>
             </figure>
 
             <p>
-                Throughout this course, I will be creating
-                different websites and projects using HTML,
-                CSS, JavaScript, and various web development tools.
+                Throughout this course, I will be developing websites
+                and completing projects using HTML, CSS, JavaScript,
+                and other web development tools. This website brings
+                together my coursework and practice projects in one place.
             </p>
-
         </section>
 
-        <!-- This section introduces the themed course projects. -->
-        <section id="projects">
-
-            <h2>My FreeCodeCamp Projects</h2>
+        <!-- Links to Responsive Web Design practice projects. -->
+        <section id="projects" aria-labelledby="projects-heading">
+            <h2 id="projects-heading">My FreeCodeCamp Projects</h2>
 
             <p>
                 Explore my Responsive Web Design practice projects
-                using the navigation menu. Every project shares one
-                theme: <strong>Disco Bunny Bakery</strong>, a late-night
-                bakery where every treat comes with a little sparkle.
+                through the links below. These projects share one theme:
+                <strong>Disco Bunny Bakery</strong>, a late-night bakery
+                where every treat comes with a little sparkle.
             </p>
 
             <ul>
                 <li><a href="survey.html">Survey</a></li>
-                <li><a href="cards.html">Cards</a></li>
+                <li><a href="cards.html">Playing Cards</a></li>
                 <li><a href="inventory.html">Inventory</a></li>
                 <li><a href="documentation.html">Documentation</a></li>
-                <li><a href="product.html">Product</a></li>
+                <li><a href="product.html">Product Landing Page</a></li>
             </ul>
-
         </section>
 
-        <!-- This section groups links to the other course assignments. -->
-        <section id="course-pages">
-
-            <h2>Explore My Other Course Pages</h2>
+        <!-- Links to other course website pages. -->
+        <section id="course-pages" aria-labelledby="course-pages-heading">
+            <h2 id="course-pages-heading">Explore My Other Course Pages</h2>
 
             <p>
-                Visit the other pages on my course website to learn
-                more about my background, assignments, and course work.
+                Visit my other course pages to learn more about my
+                background, coursework, and assignments.
             </p>
 
             <ul>
@@ -88,16 +91,16 @@
                 <li><a href="website_evaluations.html">Website Evaluations</a></li>
                 <li><a href="contract.html">Course Contract</a></li>
             </ul>
-
         </section>
 
     </main>
 
-    <!-- This div loads the shared footer component so all course pages use the same footer. -->
+    <!-- Shared course website footer. -->
     <div data-include="components/footer.html"></div>
 
     <script src="scripts/HTMLInclude.min.js"></script>
-    <script src="https://divonbriesen.github.io/teaching/tools/standards-check.js" defer></script>
+    <script src="https://divonbriesen.github.io/teaching/tools/standards-check.js"
+        defer></script>
 
 </body>
 </html>

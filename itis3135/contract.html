@@ -1,155 +1,73 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
+    <meta name="description" content="Duyen Jemima Bachu's ITIS 3135 course contract for Fall 2026 at UNC Charlotte.">
+
     <title>Duyen Bachu's Disco Bunny | ITIS3135 | Course Contract</title>
 
-    <link rel="stylesheet" href="styles/default.css">
     <link rel="icon" href="images/favicon.ico" type="image/x-icon">
+    <link rel="stylesheet" href="styles/default.css">
 
-    <!-- Accumulus validation script must be last in the head. -->
-    <script src="https://lint.page/kit/4d0fe3.js"></script>
+    <script src="https://lint.page/kit/4d0fe3.js" crossorigin="anonymous"></script>
 </head>
 
 <body>
 
-    <!-- The site-header class styles the header, tagline, and navigation menu. -->
-    <header class="site-header">
-        <h1>Duyen Bachu's Disco Bunny | ITIS3135</h1>
+    <!-- This div is needed to load the shared header component and display consistent website navigation. -->
+    <div data-include="components/header.html"></div>
 
-        <p class="tagline">
-            <em>Front-End Web Application Development</em>
-        </p>
-
-        <nav aria-label="Main navigation">
-            <ul>
-                <li><a href="index.html">Home</a></li>
-                <li><a href="contract.html">Contract</a></li>
-                <li><a href="survey.html">Survey</a></li>
-                <li><a href="cards.html">Playing Cards</a></li>
-                <li><a href="inventory.html">Inventory</a></li>
-                <li><a href="documentation.html">Instructions</a></li>
-                <li><a href="product.html">Product Landing</a></li>
-                <li><a href="introduction.html">Introduction</a></li>
-                <li><a href="about.html">About</a></li>
-                <li><a href="website_evaluations.html">Website Evaluations</a></li>
-            </ul>
-        </nav>
-
-        <nav class="secondary" aria-label="Other sites">
-            <ul>
-                <li><a href="../">Personal Home</a></li>
-                <li><a href="stuff/BaD%20PaGe%20!.htm">Crappy Page</a></li>
-            </ul>
-        </nav>
-    </header>
-
-    <main>
+    <!-- Main content contains the course contract and signature. -->
+    <main id="main-content">
         <h2>Course Contract</h2>
 
-        <!-- This figure displays the course mascot on the contract page. -->
         <figure>
-            <img src="images/disco-bunny.svg"
-                 alt="Disco Bunny mascot wearing sunglasses"
+            <img src="images/bunny.png"
+                 alt="White bunny mascot with bows on its ears"
                  width="150"
                  height="150">
             <figcaption>Disco Bunny, the mascot of my course website.</figcaption>
         </figure>
 
-        <!-- The first contract paragraph introduces the student and links to the introduction page. -->
-        <p>
-            I, <a href="introduction.html">Duyen Jemima Bachu</a>,
-            agree to the requirements and expectations of ITIS 3135
-            for the Fall 2026 semester.
-        </p>
-
-        <!-- This div groups the contract paragraphs together so they can share consistent spacing and layout. -->
+        <!-- This div groups the contract paragraphs together for consistent styling. -->
         <div class="contract-content">
-
             <p>
-                I agree to comply with the terms of the course contract
-                in my Fall 2026 ITIS 3135 - Front-End Web Application
-                Development course with Mr. von Briesen.
+                I, <a href="introduction.html">Duyen Jemima Bachu</a>, agree to abide
+                by the terms of the course contract in my Fall 2026, ITIS 3135,
+                Front-End Web Application Development course with my instructor,
+                Professor D.I. von Briesen.
             </p>
 
             <p>
-                I understand that attendance and participation
-                in this course are demonstrated through completing
-                assigned work and meeting course expectations,
-                rather than simply logging into the course website
-                or physically showing up. Missing assignments and
-                failing to complete required work may count as
-                absences or lack of participation.
+                I understand that all work that I do on publicly available online
+                tools will be available to the world and will not put information
+                there that is inappropriate for schoolwork, or that I wish to keep
+                private. I also understand that it is my work that counts for
+                attendance, not logins or simply showing up for class.
             </p>
 
             <p>
-                I agree to use online resources and examples from
-                other students only as learning references.
-                I will not copy and paste code from online sources
-                or other students without proper acknowledgment
-                and credit. I understand that copying another
-                student's work and presenting it as my own is
-                not acceptable.
+                As such, failure to turn in assignments may show as absences.
+                I also understand that, given the structure and content of this
+                class, it is possible to find many examples online or view my
+                classmates' code directly. I swear that I will only use these
+                resources to learn and will not copy and paste code except where
+                I have properly given credit, and never from my classmates.
             </p>
 
-            <p>
-                I understand that I am responsible for completing
-                my own assignments, following the course
-                guidelines, meeting deadlines, and asking for
-                clarification whenever I do not understand
-                an assignment or its requirements.
-            </p>
-
-            <p>
-                I understand that my work on publicly available
-                tools can be seen by anyone, and I will not post
-                private or inappropriate information. I will never
-                copy code from classmates. I agree to communicate
-                respectfully with my instructor and classmates
-                and to maintain academic honesty throughout
-                the semester.
-            </p>
-
-            <!-- This div separates the signature from the contract paragraphs for clear presentation. -->
+            <!-- This div groups the signature separately so it can be styled consistently. -->
             <div class="signature">
                 <p>
-                    Signed, <em>Duyen Jemima Bachu, November 30, 2026</em>
+                    Signed: <em>Duyen Jemima Bachu, November 30, 2026</em>
                 </p>
             </div>
-
         </div>
     </main>
 
-    <!-- The site-footer class styles the footer, designer credit, and validation links. -->
-    <footer class="site-footer">
-
-        <nav aria-label="External profiles">
-            <a href="https://webpages.charlotte.edu/dbachu/">Charlotte</a> ·
-            <a href="https://duyen05jemima.github.io/">GitHub Pages</a> ·
-            <a href="https://github.com/duyen05jemima">GitHub</a>
-        </nav>
-
-        <p>
-            Designed by
-            <a href="https://duyenjemimadesigns.com/">Duyen Jemima Bachu Designs</a>
-            ©2026
-        </p>
-
-        <!-- This statement describes practice work without claiming an unearned certification. -->
-        <p>
-            Completed Responsive Web Design practice projects through freeCodeCamp.
-        </p>
-
-        <p class="validation">
-            <a data-validator="html" href="https://validator.w3.org/nu/">HTML Validation</a> ·
-            <a data-validator="css" href="https://jigsaw.w3.org/css-validator/">CSS Validation</a> ·
-            <a data-validator="wave" href="https://wave.webaim.org/">Accessibility Check</a>
-        </p>
-
-    </footer>
+    <!-- This div is needed to load the shared footer component and display consistent profile and validation links. -->
+    <div data-include="components/footer.html"></div>
 
     <script src="scripts/HTMLInclude.min.js"></script>
     <script src="https://divonbriesen.github.io/teaching/tools/standards-check.js" defer></script>

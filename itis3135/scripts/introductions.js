@@ -13,9 +13,13 @@ document.addEventListener("DOMContentLoaded", function () {
         return;
     }
 
-    // Get information safely from an introduction object.
+    // Safely convert a value into readable text.
     function getText(value) {
         if (value === null || value === undefined) {
+            return "";
+        }
+
+        if (typeof value === "object") {
             return "";
         }
 
@@ -63,7 +67,11 @@ document.addEventListener("DOMContentLoaded", function () {
     // Get the student's picture.
     function getPicture(data) {
         if (data.picture && typeof data.picture === "object") {
-            return getText(data.picture.source);
+            return getText(
+                data.picture.source ||
+                data.picture.img ||
+                data.picture.url
+            );
         }
 
         return getText(data.img || data.picture);
@@ -77,10 +85,24 @@ document.addEventListener("DOMContentLoaded", function () {
         );
     }
 
+    // Get the student's interests and hobbies.
+    function getInterests(data) {
+        const interests = data.interests || data.hobbies;
+
+        if (Array.isArray(interests)) {
+            return interests.map(getText).filter(Boolean).join(", ");
+        }
+
+        return getText(interests);
+    }
+
     // Get the student's favorite quote.
     function getFavoriteQuote(data) {
         if (data.favoriteQuote && typeof data.favoriteQuote === "object") {
-            return getText(data.favoriteQuote.quote);
+            return getText(
+                data.favoriteQuote.quote ||
+                data.favoriteQuote.text
+            );
         }
 
         return getText(
@@ -91,6 +113,7 @@ document.addEventListener("DOMContentLoaded", function () {
 
     // Create a card for one student's introduction.
     function createClassmateCard(username, record) {
+
         const data = record.introductionData || record;
 
         const card = document.createElement("article");
@@ -111,7 +134,6 @@ document.addEventListener("DOMContentLoaded", function () {
             picture.alt = getText(data.pictureAlt) ||
                 "Picture of " + fullName;
 
-            picture.width = 180;
             picture.loading = "lazy";
 
             picture.addEventListener("error", function () {
@@ -136,8 +158,8 @@ document.addEventListener("DOMContentLoaded", function () {
             createElement("p", personalStatement, card);
         }
 
-        // Display the student's interests.
-        const interests = getText(data.interests);
+        // Display the student's interests and hobbies.
+        const interests = getInterests(data);
 
         if (interests) {
             createElement("h4", "Interests and Hobbies", card);
@@ -158,6 +180,7 @@ document.addEventListener("DOMContentLoaded", function () {
             const quoteAuthor = getText(
                 data.quoteAuthor ||
                 (data.favoriteQuote &&
+                    typeof data.favoriteQuote === "object" &&
                     data.favoriteQuote.author)
             );
 
@@ -168,36 +191,41 @@ document.addEventListener("DOMContentLoaded", function () {
 
         // Display the student's courses.
         if (Array.isArray(data.courses) && data.courses.length > 0) {
+
             createElement("h4", "Courses", card);
 
             const courseList = document.createElement("ul");
 
             data.courses.forEach(function (course) {
-                if (!course || typeof course !== "object") {
-                    return;
+
+                let courseText = "";
+
+                if (typeof course === "string") {
+                    courseText = getText(course);
+                } else if (course && typeof course === "object") {
+
+                    const department = getText(course.department);
+                    const number = getText(course.courseNumber);
+
+                    const title = getText(
+                        course.courseTitle ||
+                        course.courseName ||
+                        course.title
+                    );
+
+                    const courseName = [
+                        department,
+                        number
+                    ].filter(Boolean).join(" ");
+
+                    courseText = [
+                        courseName,
+                        title
+                    ].filter(Boolean).join(" - ");
                 }
 
-                const department = getText(course.department);
-                const number = getText(course.courseNumber);
-
-                const title = getText(
-                    course.courseTitle || course.courseName
-                );
-
-                const courseName = [
-                    department,
-                    number
-                ].filter(Boolean).join(" ");
-
-                const courseItem = document.createElement("li");
-
-                courseItem.textContent = [
-                    courseName,
-                    title
-                ].filter(Boolean).join(" - ");
-
-                if (courseItem.textContent) {
-                    courseList.appendChild(courseItem);
+                if (courseText) {
+                    createElement("li", courseText, courseList);
                 }
             });
 
@@ -214,6 +242,7 @@ document.addEventListener("DOMContentLoaded", function () {
 
     // Fetch all introductions from the class server.
     async function loadIntroductions() {
+
         try {
             loadingMessage.textContent =
                 "Loading classmates' introductions...";
@@ -230,12 +259,20 @@ document.addEventListener("DOMContentLoaded", function () {
 
             const all = await response.json();
 
+            // Make sure the API returned an object.
+            if (!all || typeof all !== "object" || Array.isArray(all)) {
+                throw new Error(
+                    "The API returned an unexpected data format."
+                );
+            }
+
             classmatesContainer.replaceChildren();
 
             let numberOfStudents = 0;
 
             // Loop through every submitted introduction.
             for (const username in all) {
+
                 if (!Object.prototype.hasOwnProperty.call(all, username)) {
                     continue;
                 }
@@ -254,15 +291,19 @@ document.addEventListener("DOMContentLoaded", function () {
 
             // Display the final loading message.
             if (numberOfStudents === 0) {
+
                 loadingMessage.textContent =
                     "No introductions have been submitted yet.";
+
             } else {
+
                 loadingMessage.textContent =
                     "Showing " + numberOfStudents +
                     " classmates' introductions.";
             }
 
         } catch (error) {
+
             console.error(
                 "There was a problem loading introductions:",
                 error

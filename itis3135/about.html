@@ -21,14 +21,24 @@
     <!-- This div loads the shared header component for consistent navigation. -->
     <div data-include="components/header.html"></div>
 
-    <main>
+    <main id="main-content">
         <!-- The course-about class groups the About page content for consistent styling. -->
-        <section class="course-about">
-            <h2>About</h2>
+        <section class="course-about" aria-labelledby="about-heading">
+            <h2 id="about-heading">About</h2>
 
+            <!-- Personal picture -->
             <figure>
-                <img src="images/disco-bunny.svg"
-                     alt="Illustrated Disco Bunny mascot wearing sunglasses"
+                <img src="images/me.png"
+                     alt="Photo of Duyen Bachu"
+                     width="250"
+                     height="250">
+                <figcaption>Duyen Bachu</figcaption>
+            </figure>
+
+            <!-- Course website mascot -->
+            <figure>
+                <img src="images/bunny.png"
+                     alt="White bunny mascot with bows on its ears"
                      width="160"
                      height="160">
                 <figcaption>Disco Bunny, the mascot for this course website.</figcaption>
@@ -118,6 +128,7 @@
             </p>
 
             <ul>
+                <li>A course website</li>
                 <li>A Crappy Page project</li>
                 <li>A whimsical product company project</li>
                 <li>A client project website</li>

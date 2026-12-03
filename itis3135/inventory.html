@@ -1,32 +1,78 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-    <title>Duyen Bachu's Disco Bunny | ITIS3135 | Inventory</title>
+    <title>Duyen Bachu's Disco Bunny | ITIS3135 | Disco Bunny Bakery Inventory</title>
 
+    <link rel="icon" href="images/favicon.ico" type="image/x-icon">
     <link rel="stylesheet" href="styles/default.css">
 
+    <!-- Accumulus script is placed last in the head as required. -->
     <script src="https://lint.page/kit/4d0fe3.js"></script>
 </head>
 
 <body>
 
-    <header class="site-header"><h1>Duyen Bachu's Disco Bunny | ITIS3135</h1><p class="tagline">Front-End Web Application Development</p><nav aria-label="Main navigation"><ul><li><a href="index.html">Home</a></li><li><a href="contract.html">Contract</a></li><li><a href="survey.html">Survey</a></li><li><a href="cards.html">Playing Cards</a></li><li><a href="inventory.html">Inventory</a></li><li><a href="documentation.html">Instructions</a></li><li><a href="product.html">Product Landing</a></li><li><a href="introduction.html">Introduction</a></li><li><a href="about.html">About</a></li><li><a href="website_evaluations.html">Website Evaluations</a></li></ul></nav><nav class="secondary" aria-label="Other sites"><ul><li><a href="../">Personal Home</a></li><li><a href="stuff/BaD%20PaGe%20!.htm">Crappy Page</a></li></ul></nav></header>
+    <!-- The site-header class styles the main heading and navigation area. -->
+    <header class="site-header">
+        <h1>Duyen Bachu's Disco Bunny | ITIS3135</h1>
 
+        <p class="tagline">
+            <em>Front-End Web Application Development</em>
+        </p>
+
+        <nav aria-label="Main navigation">
+            <ul>
+                <li><a href="index.html">Home</a></li>
+                <li><a href="contract.html">Contract</a></li>
+                <li><a href="survey.html">Survey</a></li>
+                <li><a href="cards.html">Playing Cards</a></li>
+                <li><a href="inventory.html">Inventory</a></li>
+                <li><a href="documentation.html">Instructions</a></li>
+                <li><a href="product.html">Product Landing</a></li>
+                <li><a href="introduction.html">Introduction</a></li>
+                <li><a href="about.html">About</a></li>
+                <li><a href="website_evaluations.html">Website Evaluations</a></li>
+            </ul>
+        </nav>
+
+        <nav class="secondary" aria-label="Other sites">
+            <ul>
+                <li><a href="../">Personal Home</a></li>
+                <li><a href="stuff/BaD%20PaGe%20!.htm">Crappy Page</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <!-- The wide class controls the main content width and the lede class styles the introductory paragraph. -->
     <main class="wide">
 
         <h2>Disco Bunny Bakery Inventory</h2>
 
         <p class="lede">
-            What is on the shelves tonight. The bunny counts the trays
+            What is on the shelves tonight? The bunny counts the trays
             before the doors open at 9 p.m.
         </p>
 
+        <!-- This figure displays the Disco Bunny mascot and provides a visual element for the inventory page. -->
+        <figure>
+            <img src="images/disco-bunny.svg"
+                 alt="Disco Bunny mascot wearing sunglasses"
+                 width="150"
+                 height="150">
+            <figcaption>Keeping track of tonight's bakery treats!</figcaption>
+        </figure>
+
+        <!-- The table-wrap div provides a container for the inventory table and supports responsive table styling. -->
         <div class="table-wrap">
+
+            <!-- The inventory ID identifies the table, while num and stock-status classes style quantities and inventory statuses. -->
             <table id="inventory">
                 <caption>Treats on hand, with price per item and stock status</caption>
+
                 <thead>
                     <tr>
                         <th scope="col">Treat</th>
@@ -36,6 +82,7 @@
                         <th scope="col">Status</th>
                     </tr>
                 </thead>
+
                 <tbody>
                     <tr>
                         <th scope="row">Mirror-Ball Cupcake</th>
@@ -44,6 +91,7 @@
                         <td class="num">$3.50</td>
                         <td class="in-stock">In stock</td>
                     </tr>
+
                     <tr>
                         <th scope="row">Glitter Donut</th>
                         <td>Donuts</td>
@@ -51,6 +99,7 @@
                         <td class="num">$2.75</td>
                         <td class="in-stock">In stock</td>
                     </tr>
+
                     <tr>
                         <th scope="row">Funky Macaron</th>
                         <td>Macarons</td>
@@ -58,6 +107,7 @@
                         <td class="num">$2.25</td>
                         <td class="low-stock">Low stock</td>
                     </tr>
+
                     <tr>
                         <th scope="row">Boogie Cookie</th>
                         <td>Cookies</td>
@@ -65,6 +115,7 @@
                         <td class="num">$2.00</td>
                         <td class="in-stock">In stock</td>
                     </tr>
+
                     <tr>
                         <th scope="row">Midnight Croissant</th>
                         <td>Pastries</td>
@@ -72,6 +123,7 @@
                         <td class="num">$4.25</td>
                         <td class="low-stock">Low stock</td>
                     </tr>
+
                     <tr>
                         <th scope="row">Velvet Rope Cake (slice)</th>
                         <td>Cakes</td>
@@ -79,6 +131,7 @@
                         <td class="num">$5.50</td>
                         <td class="sold-out">Sold out</td>
                     </tr>
+
                     <tr>
                         <th scope="row">Strobe-Light Brownie</th>
                         <td>Brownies</td>
@@ -86,6 +139,7 @@
                         <td class="num">$3.00</td>
                         <td class="in-stock">In stock</td>
                     </tr>
+
                     <tr>
                         <th scope="row">Platform Pretzel</th>
                         <td>Pastries</td>
@@ -94,6 +148,7 @@
                         <td class="in-stock">In stock</td>
                     </tr>
                 </tbody>
+
                 <tfoot>
                     <tr>
                         <th scope="row" colspan="2">Total items</th>
@@ -102,11 +157,35 @@
                     </tr>
                 </tfoot>
             </table>
+
         </div>
 
     </main>
 
-    <footer class="site-footer"><nav aria-label="External profiles"><a href="https://webpages.charlotte.edu/dbachu/">Charlotte</a> · <a href="https://duyen05jemima.github.io/">GitHub Pages</a> · <a href="https://github.com/duyen05jemima">GitHub</a></nav><p>Designed by <a href="duyenjemimadesigns.com/">Duyen Jemima Bachu Designs</a> ©2026</p><!-- Add verified FCC certificate link here after earning it. --><p class="validation"><a data-validator="html" href="https://validator.w3.org/nu/">HTML Validation</a> · <a data-validator="css" href="https://jigsaw.w3.org/css-validator/">CSS Validation</a> · <a data-validator="wave" href="https://wave.webaim.org/">Accessibility Check</a></p></footer>
+    <footer class="site-footer">
+
+        <nav aria-label="External profiles">
+            <a href="https://webpages.charlotte.edu/dbachu/">Charlotte</a> ·
+            <a href="https://duyen05jemima.github.io/">GitHub Pages</a> ·
+            <a href="https://github.com/duyen05jemima">GitHub</a>
+        </nav>
+
+        <p>
+            Designed by
+            <a href="duyenjemimadesigns.com/">Duyen Jemima Bachu Designs</a>
+            ©2026
+        </p>
+
+        <!-- This line identifies the current certification learning status without claiming an earned certificate. -->
+        <p>Certified in: HTML and CSS coursework (in progress).</p>
+
+        <p class="validation">
+            <a data-validator="html" href="https://validator.w3.org/nu/">HTML Validation</a> ·
+            <a data-validator="css" href="https://jigsaw.w3.org/css-validator/">CSS Validation</a> ·
+            <a data-validator="wave" href="https://wave.webaim.org/">Accessibility Check</a>
+        </p>
+
+    </footer>
 
     <script src="scripts/HTMLInclude.min.js"></script>
     <script src="https://divonbriesen.github.io/teaching/tools/standards-check.js" defer></script>
