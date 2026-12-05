@@ -1,0 +1,308 @@
+
+/* ========================================
+   Disco Bunny Burrow Beats
+   Vintage Boutique Website Styling
+   ======================================== */
+
+/* Apply consistent sizing to all page elements. */
+* {
+    box-sizing: border-box;
+}
+
+/* General page settings and primary font. */
+body {
+    max-width: 1200px;
+    margin: 0 auto;
+    background-color: #f4e9d5;
+    color: #49372b;
+    font-family: Georgia, "Times New Roman", serif;
+    line-height: 1.7;
+}
+
+/* Shared header styling. */
+header {
+    max-width: 1200px;
+    margin: 0 auto;
+    background-color: #68734a;
+    color: #fff8e9;
+    text-align: center;
+    padding: 1.5rem 1rem;
+    border-bottom: 8px double #d5a64a;
+}
+
+/* Business name in the shared header. */
+.business-name {
+    color: #fff8e9;
+    font-size: 2.4rem;
+    line-height: 1.3;
+    margin: 0;
+    letter-spacing: 1px;
+}
+
+/* Business tagline. */
+.tagline {
+    margin: 0.3rem 0 1.5rem;
+    color: #f5d99c;
+    font-size: 1.1rem;
+}
+
+/* Navigation buttons make each page easy to access. */
+.navigation-buttons {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 0.7rem;
+    list-style: none;
+    padding: 0;
+    margin: 0;
+}
+
+.navigation-buttons a {
+    display: block;
+    background-color: #b85c38;
+    color: #fff8e9;
+    text-decoration: none;
+    padding: 0.65rem 1.1rem;
+    border: 2px solid #d5a64a;
+    border-radius: 6px;
+    font-family: Arial, Helvetica, sans-serif;
+    font-weight: bold;
+    transition: background-color 0.2s ease;
+}
+
+.navigation-buttons a:hover,
+.navigation-buttons a:focus {
+    background-color: #d5a64a;
+    color: #49372b;
+}
+
+/* Main content area. */
+main {
+    max-width: 1050px;
+    margin: 2rem auto;
+    padding: 0 1.2rem;
+}
+
+/* Main introductory section. */
+.hero {
+    background-color: #fff8e9;
+    text-align: center;
+    padding: 3rem 2rem;
+    border: 3px solid #b85c38;
+    outline: 2px solid #d5a64a;
+    outline-offset: 5px;
+    margin-bottom: 2.5rem;
+}
+
+/* Small introductory text above headings. */
+.eyebrow {
+    color: #b85c38;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    font-weight: bold;
+    font-size: 0.9rem;
+}
+
+/* Shared heading styles. */
+h2 {
+    line-height: 1.3;
+    font-size: 1.9rem;
+    color: #68734a;
+    border-bottom: 2px solid #d5a64a;
+    padding-bottom: 0.5rem;
+}
+
+h3 {
+    color: #b85c38;
+}
+
+/* Content sections group related information. */
+.welcome,
+.featured {
+    background-color: #fff8e9;
+    padding: 2rem;
+    margin: 2rem 0;
+    border-left: 7px solid #b85c38;
+}
+
+/* Images are centered and sized for responsive pages. */
+.feature-image {
+    display: block;
+    width: 100%;
+    max-width: 650px;
+    height: auto;
+    margin: 1.5rem auto;
+    border: 5px solid #d5a64a;
+    border-radius: 5px;
+}
+
+/* General links and action buttons. */
+.button {
+    display: inline-block;
+    background-color: #b85c38;
+    color: #fff8e9;
+    text-decoration: none;
+    padding: 0.7rem 1.3rem;
+    margin-top: 1rem;
+    border: 2px solid #49372b;
+    border-radius: 6px;
+    font-weight: bold;
+}
+
+.button:hover,
+.button:focus {
+    background-color: #68734a;
+    color: #fff8e9;
+}
+
+/* Slideshow layout. */
+.slideshow {
+    text-align: center;
+    margin: 2rem 0;
+}
+
+/* Group slideshow and product filter controls. */
+.slideshow-controls,
+.product-filters {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 0.7rem;
+    margin: 1rem 0;
+}
+
+/* Interactive controls use Arial as a secondary font. */
+.slideshow-controls button,
+.filter-button,
+.faq-question {
+    background-color: #b85c38;
+    color: #fff8e9;
+    border: 2px solid #d5a64a;
+    border-radius: 6px;
+    padding: 0.7rem 1.2rem;
+    font-family: Arial, Helvetica, sans-serif;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+.slideshow-controls button:hover,
+.slideshow-controls button:focus,
+.filter-button:hover,
+.filter-button:focus,
+.faq-question:hover,
+.faq-question:focus {
+    background-color: #68734a;
+    color: #fff8e9;
+}
+
+/* Highlight the currently selected product filter. */
+.filter-button[aria-pressed="true"] {
+    background-color: #68734a;
+    color: #fff8e9;
+}
+
+/* Hide filtered product categories and collapsed FAQ answers. */
+[hidden] {
+    display: none;
+}
+
+/* FAQ questions and answers. */
+.faq-item {
+    margin: 1rem 0;
+}
+
+.faq-question {
+    display: block;
+    text-align: left;
+}
+
+.faq-answer {
+    background-color: #fff8e9;
+    padding: 1rem;
+    border-left: 4px solid #d5a64a;
+}
+
+/* Business hours table. */
+table {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 1.5rem 0;
+    background-color: #fff8e9;
+}
+
+caption {
+    font-weight: bold;
+    font-size: 1.2rem;
+    color: #68734a;
+    padding: 0.8rem;
+}
+
+th,
+td {
+    border: 1px solid #b85c38;
+    padding: 0.7rem;
+    text-align: left;
+}
+
+thead {
+    background-color: #68734a;
+    /* Light text is used for contrast against the dark olive table heading. */
+    color: #fff8e9;
+}
+
+tbody th {
+    background-color: #f5d99c;
+}
+
+/* Shared footer styling. */
+footer {
+    max-width: 1200px;
+    margin: 3rem auto 0;
+    background-color: #49372b;
+    color: #fff8e9;
+    text-align: center;
+    padding: 1.5rem;
+    border-top: 7px double #d5a64a;
+}
+
+footer a {
+    color: #f5d99c;
+}
+
+footer a:hover,
+footer a:focus {
+    /* White text provides contrast when hovering over the dark footer. */
+    color: #ffffff;
+}
+
+/* Mobile-friendly layout. */
+@media screen and (max-width: 650px) {
+    .business-name {
+        font-size: 1.8rem;
+    }
+
+    .navigation-buttons {
+        flex-direction: column;
+        align-items: center;
+    }
+
+    .navigation-buttons a {
+        min-width: 180px;
+        text-align: center;
+    }
+
+    .hero,
+    .welcome,
+    .featured {
+        padding: 1.3rem;
+    }
+
+    table {
+        font-size: 0.9rem;
+    }
+
+    th,
+    td {
+        padding: 0.4rem;
+    }
+}
