@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -11,18 +10,24 @@
     <link rel="stylesheet" href="styles/default.css">
     <link rel="icon" href="images/favicon.svg" type="image/svg+xml">
 
-    <!-- Accumulus (Cloud) Validator -->
+    <!-- Vicunadator (Llama) Validator -->
+    <script src="https://divonbriesen.github.io/teaching/tools/standards-check.js" defer></script>
+
+    <!-- Accumulus (Cloud) Validator: keep this last in the head. -->
     <script src="https://lint.page/kit/4d0fe3.js" crossorigin="anonymous"></script>
 </head>
 
 <body>
-    <!-- This div provides a location where JavaScript loads the shared header component. -->
-    <div id="site-header"></div>
+
+    <!-- This div provides an insertion point where JavaScript loads the shared header component. -->
+    <div id="site-header" data-include="components/header.html"></div>
 
     <main>
+        <!-- The hero class styles the main introductory section consistently across the website. -->
         <section class="hero">
             <h2>Home</h2>
 
+            <!-- The eyebrow class styles the short introductory label above the main heading. -->
             <p class="eyebrow">Welcome to Our Little Burrow</p>
 
             <h3>Let the Bunny Adventures Begin!</h3>
@@ -34,11 +39,14 @@
                 opportunities to explore, play, and discover something new.
             </p>
 
+            <!-- The button class styles this important navigation link as a button. -->
             <a class="button" href="products.html">Explore Our Products</a>
         </section>
 
+        <!-- The welcome class groups the introductory content and slideshow for consistent section styling. -->
         <section class="welcome">
-            <h2>A Happier, More Playful Bunny</h2>
+            <!-- The section-title class gives this heading the underlined section style. -->
+            <h3 class="section-title">A Happier, More Playful Bunny</h3>
 
             <p>
                 Our imaginary business brings together creative enrichment
@@ -54,22 +62,28 @@
                 There is always another little adventure waiting!
             </p>
 
-            <!-- This div groups the slideshow elements. JavaScript updates the image and caption. -->
+            <!-- This div groups the slideshow image, caption, and controls for consistent slideshow styling. -->
             <div class="slideshow">
-                <h3>Explore the Bunny Adventures</h3>
+                <!-- The slideshow-title class sets the size of this heading. -->
+                <h4 class="slideshow-title">Explore the Bunny Adventures</h4>
 
+                <!-- The slideshow-image ID allows JavaScript to change the displayed image.
+                     The feature-image class applies consistent image styling. -->
                 <img
                     id="slideshow-image"
                     src="images/bunny-play.jpg"
                     alt="Rabbit playing in a colorful enrichment area"
                     class="feature-image">
 
+                <!-- The slideshow-caption ID allows JavaScript to update the image caption. -->
                 <p id="slideshow-caption" aria-live="polite">
                     Playtime adventures at Disco Bunny Burrow Beats.
                 </p>
 
-                <!-- These buttons allow visitors to move between slideshow images. -->
+                <!-- This div groups the slideshow navigation buttons and arranges them using CSS. -->
                 <div class="slideshow-controls">
+
+                    <!-- The previous-slide ID allows JavaScript to identify the previous-image button. -->
                     <button
                         type="button"
                         id="previous-slide"
@@ -77,6 +91,7 @@
                         Previous
                     </button>
 
+                    <!-- The next-slide ID allows JavaScript to identify the next-image button. -->
                     <button
                         type="button"
                         id="next-slide"
@@ -87,8 +102,10 @@
             </div>
         </section>
 
+        <!-- The featured class separates and styles the final promotional section on the homepage. -->
         <section class="featured">
-            <h2>Discover the Disco Bunny Difference</h2>
+            <!-- The section-title class gives this heading the underlined section style. -->
+            <h3 class="section-title">Discover the Disco Bunny Difference</h3>
 
             <p>
                 We want shopping for rabbit enrichment to feel simple and
@@ -103,17 +120,15 @@
                 for your bunny.
             </p>
 
+            <!-- The button class gives this link the same appearance as the other homepage button. -->
             <a class="button" href="about.html">Get to Know Us</a>
         </section>
     </main>
 
-    <!-- This div provides a location where JavaScript loads the shared footer component. -->
-    <div id="site-footer"></div>
+    <!-- This div provides an insertion point where JavaScript loads the shared footer component. -->
+    <div id="site-footer" data-include="components/footer.html"></div>
 
-    <!-- This script loads shared components and initializes interactive features. -->
+    <!-- This script loads shared components and initializes the homepage slideshow and other interactive features. -->
     <script src="scripts/script.js"></script>
-
-    <!-- Vicunadator (Llama) Validator -->
-    <script src="https://divonbriesen.github.io/teaching/tools/standards-check.js" defer></script>
 </body>
 </html>

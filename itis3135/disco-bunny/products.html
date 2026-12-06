@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -11,18 +10,24 @@
     <link rel="stylesheet" href="styles/default.css">
     <link rel="icon" href="images/favicon.svg" type="image/svg+xml">
 
-    <!-- Accumulus (Cloud) Validator -->
+    <!-- Vicunadator (Llama) Validator -->
+    <script src="https://divonbriesen.github.io/teaching/tools/standards-check.js" defer></script>
+
+    <!-- Accumulus (Cloud) Validator: keep this last in the head. -->
     <script src="https://lint.page/kit/4d0fe3.js" crossorigin="anonymous"></script>
 </head>
 
 <body>
-    <!-- This div provides a location where JavaScript loads the shared header component. -->
-    <div id="site-header"></div>
+
+    <!-- This div is the insertion point where JavaScript loads the shared header; the site-header ID lets the script find it. -->
+    <div id="site-header" data-include="components/header.html"></div>
 
     <main>
+        <!-- The hero class styles the introductory section consistently across the website. -->
         <section class="hero">
             <h2>Products</h2>
 
+            <!-- The eyebrow class styles the short introductory label above the main heading. -->
             <p class="eyebrow">Find Your Bunny's Next Favorite Activity</p>
 
             <h3>Explore Our Products</h3>
@@ -35,8 +40,10 @@
             </p>
         </section>
 
+        <!-- The welcome class groups the adventure kit information and image for consistent styling. -->
         <section class="welcome">
-            <h2>Burrow Adventure Kits</h2>
+            <!-- The section-title class gives this heading the underlined section style. -->
+            <h3 class="section-title">Burrow Adventure Kits</h3>
 
             <p>
                 Our themed adventure kits combine different enrichment
@@ -52,25 +59,29 @@
                 preferences, and individual needs.
             </p>
 
+            <!-- The feature-image class applies consistent sizing, borders, and spacing to the business image. -->
             <img
                 src="images/bunny-products.jpg"
                 alt="Rabbit enrichment toys and accessories"
                 class="feature-image">
         </section>
 
+        <!-- The featured class separates and styles the interactive product category section. -->
         <section class="featured">
-            <h2>Our Featured Product Categories</h2>
+            <!-- The section-title class gives this heading the underlined section style. -->
+            <h3 class="section-title">Our Featured Product Categories</h3>
 
             <p>
                 Use the buttons below to filter our product categories.
             </p>
 
-            <!-- These buttons allow visitors to select which product categories are displayed. -->
+            <!-- This div groups the filter buttons; the product-filters class sets their layout. -->
             <div
                 class="product-filters"
                 role="group"
                 aria-label="Filter product categories">
 
+                <!-- The filter-button class styles each button and identifies it for the JavaScript filtering feature. -->
                 <button
                     type="button"
                     class="filter-button"
@@ -112,14 +123,14 @@
                 </button>
             </div>
 
-            <!-- JavaScript updates this message when visitors select a category. -->
+            <!-- The filter-status ID allows JavaScript to announce which product categories are currently displayed. -->
             <p id="filter-status" aria-live="polite">
                 Showing all product categories.
             </p>
 
-            <!-- Each div contains a product category that JavaScript can show or hide. -->
+            <!-- Each product-category div groups one heading and paragraph so JavaScript can show or hide them together using data-category. -->
             <div class="product-category" data-category="tunnels">
-                <h3>Tunnel Time</h3>
+                <h4>Tunnel Time</h4>
 
                 <p>
                     Play tunnels provide opportunities for rabbits to explore,
@@ -128,7 +139,7 @@
             </div>
 
             <div class="product-category" data-category="chew-toys">
-                <h3>Happy Chewers</h3>
+                <h4>Happy Chewers</h4>
 
                 <p>
                     Rabbit-appropriate chew toys offer activities that support
@@ -138,7 +149,7 @@
             </div>
 
             <div class="product-category" data-category="foraging">
-                <h3>Foraging Fun</h3>
+                <h4>Foraging Fun</h4>
 
                 <p>
                     Foraging mats and activity accessories encourage rabbits
@@ -148,7 +159,7 @@
             </div>
 
             <div class="product-category" data-category="kits">
-                <h3>The Disco Mix</h3>
+                <h4>The Disco Mix</h4>
 
                 <p>
                     Our imagined signature collection combines different
@@ -159,13 +170,10 @@
         </section>
     </main>
 
-    <!-- This div provides a location where JavaScript loads the shared footer component. -->
-    <div id="site-footer"></div>
+    <!-- This div is the insertion point where JavaScript loads the shared footer; the site-footer ID lets the script find it. -->
+    <div id="site-footer" data-include="components/footer.html"></div>
 
     <!-- This script loads shared components and initializes the interactive features. -->
     <script src="scripts/script.js"></script>
-
-    <!-- Vicunadator (Llama) Validator -->
-    <script src="https://divonbriesen.github.io/teaching/tools/standards-check.js" defer></script>
 </body>
 </html>

@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -7,47 +6,23 @@
 
     <title>Duyen Bachu's Disco Bunny | ITIS3135 | Documentation</title>
 
-    <link rel="icon" href="images/disco-bunny.svg" type="image/svg+xml">
+    <link rel="icon" href="images/favicon.ico" type="image/x-icon">
     <link rel="stylesheet" href="styles/default.css">
 
+    <!-- Vicunadator (Llama) Validator -->
+    <script src="https://divonbriesen.github.io/teaching/tools/standards-check.js" defer></script>
+
+    <!-- Accumulus script is placed last in the head as required. -->
     <script src="https://lint.page/kit/4d0fe3.js" crossorigin="anonymous"></script>
 </head>
 
 <body>
 
-    <!-- The site-header class styles the shared heading and navigation area. -->
-    <header class="site-header">
-        <h1>Duyen Bachu's Disco Bunny | ITIS3135</h1>
-
-        <!-- The tagline class styles the course description below the site title. -->
-        <p class="tagline"><em>Front-End Web Application Development</em></p>
-
-        <nav aria-label="Main navigation">
-            <ul>
-                <li><a href="index.html">Home</a></li>
-                <li><a href="contract.html">Contract</a></li>
-                <li><a href="survey.html">Survey</a></li>
-                <li><a href="cards.html">Playing Cards</a></li>
-                <li><a href="inventory.html">Inventory</a></li>
-                <li><a href="documentation.html">Instructions</a></li>
-                <li><a href="product.html">Product Landing</a></li>
-                <li><a href="introduction.html">Introduction</a></li>
-                <li><a href="about.html">About</a></li>
-                <li><a href="website_evaluations.html">Website Evaluations</a></li>
-            </ul>
-        </nav>
-
-        <!-- The secondary class distinguishes links to other personal websites. -->
-        <nav class="secondary" aria-label="Other sites">
-            <ul>
-                <li><a href="../">Personal Home</a></li>
-                <li><a href="stuff/BaD%20PaGe%20!.htm">Crappy Page</a></li>
-            </ul>
-        </nav>
-    </header>
+    <!-- This div loads the shared header component so all course pages use the same navigation. -->
+    <div data-include="components/header.html"></div>
 
     <main>
-        <h2>Website Documentation and Instructions</h2>
+        <h2>Documentation</h2>
 
         <!-- The documentation-introduction ID identifies the introductory section. -->
         <section id="documentation-introduction">
@@ -66,9 +41,10 @@
             </p>
 
             <figure>
-                <img src="images/disco-bunny.svg"
-                     alt="Disco Bunny mascot for the Disco Bunny Bakery website"
-                     width="250">
+                <img src="images/bunny.png"
+                     alt="White bunny mascot with bows on its ears"
+                     width="200"
+                     height="200">
                 <figcaption>The Disco Bunny Bakery mascot.</figcaption>
             </figure>
         </section>
@@ -92,6 +68,8 @@
                 <li><strong>Instructions:</strong> Provides website documentation.</li>
                 <li><strong>Product Landing:</strong> Presents the Disco Bunny Bakery product page.</li>
                 <li><strong>Introduction:</strong> Provides information about the student.</li>
+                <li><strong>Introduction Form:</strong> Provides a form for introduction details.</li>
+                <li><strong>Class Introductions:</strong> Presents classmates' introductions.</li>
                 <li><strong>About:</strong> Explains the website concept.</li>
                 <li><strong>Website Evaluations:</strong> Presents website evaluations.</li>
             </ul>
@@ -156,31 +134,10 @@
         </section>
     </main>
 
-    <!-- The site-footer class styles the footer and its validation links. -->
-    <footer class="site-footer">
-        <nav aria-label="External profiles">
-            <a href="https://webpages.charlotte.edu/dbachu/">Charlotte</a> ·
-            <a href="https://duyen05jemima.github.io/">GitHub Pages</a> ·
-            <a href="https://github.com/duyen05jemima">GitHub</a>
-        </nav>
-
-        <p>
-            Designed by
-            <a href="https://duyenjemimadesigns.com/">Duyen Jemima Bachu Designs</a>
-            ©2026
-        </p>
-
-        <p>Certified in: Not yet certified; currently completing coursework.</p>
-
-        <p class="validation">
-            <a data-validator="html" href="https://validator.w3.org/nu/">HTML Validation</a> ·
-            <a data-validator="css" href="https://jigsaw.w3.org/css-validator/">CSS Validation</a> ·
-            <a data-validator="wave" href="https://wave.webaim.org/">Accessibility Check</a>
-        </p>
-    </footer>
+    <!-- This div loads the shared footer component so all course pages use the same footer. -->
+    <div data-include="components/footer.html"></div>
 
     <script src="scripts/HTMLInclude.min.js"></script>
-    <script src="https://divonbriesen.github.io/teaching/tools/standards-check.js" defer></script>
 
 </body>
 </html>

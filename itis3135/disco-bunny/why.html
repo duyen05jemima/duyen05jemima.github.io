@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -11,18 +10,24 @@
     <link rel="stylesheet" href="styles/default.css">
     <link rel="icon" href="images/favicon.svg" type="image/svg+xml">
 
-    <!-- Accumulus (Cloud) Validator -->
+    <!-- Vicunadator (Llama) Validator -->
+    <script src="https://divonbriesen.github.io/teaching/tools/standards-check.js" defer></script>
+
+    <!-- Accumulus (Cloud) Validator: keep this last in the head. -->
     <script src="https://lint.page/kit/4d0fe3.js" crossorigin="anonymous"></script>
 </head>
 
 <body>
-    <!-- This div provides a location where JavaScript loads the shared header component. -->
-    <div id="site-header"></div>
+
+    <!-- This div is the insertion point where JavaScript loads the shared header; the site-header ID lets the script find it. -->
+    <div id="site-header" data-include="components/header.html"></div>
 
     <main>
+        <!-- The hero class styles the introductory section consistently across the website. -->
         <section class="hero">
             <h2>Why Us</h2>
 
+            <!-- The eyebrow class styles the short introductory label above the main heading. -->
             <p class="eyebrow">A Little More Fun in Every Hop</p>
 
             <h3>Why Choose Disco Bunny Burrow Beats?</h3>
@@ -35,8 +40,10 @@
             </p>
         </section>
 
+        <!-- The welcome class groups the rabbit enrichment information and image for consistent styling. -->
         <section class="welcome">
-            <h2>Made with Rabbit Enrichment in Mind</h2>
+            <!-- The section-title class gives this heading the underlined section style. -->
+            <h3 class="section-title">Made with Rabbit Enrichment in Mind</h3>
 
             <p>
                 Our imaginary shop focuses on products that encourage
@@ -52,14 +59,17 @@
                 options that match their bunny's interests and needs.
             </p>
 
+            <!-- The feature-image class applies consistent sizing, borders, and spacing to the business image. -->
             <img
                 src="images/bunny-happy.jpg"
                 alt="Rabbit exploring colorful enrichment toys"
                 class="feature-image">
         </section>
 
+        <!-- The featured class separates and styles the additional reasons to choose the shop. -->
         <section class="featured">
-            <h2>What Makes Our Shop Special?</h2>
+            <!-- The section-title class gives this heading the underlined section style. -->
+            <h3 class="section-title">What Makes Our Shop Special?</h3>
 
             <p>
                 We believe shopping for rabbit enrichment should be
@@ -84,13 +94,10 @@
         </section>
     </main>
 
-    <!-- This div provides a location where JavaScript loads the shared footer component. -->
-    <div id="site-footer"></div>
+    <!-- This div is the insertion point where JavaScript loads the shared footer; the site-footer ID lets the script find it. -->
+    <div id="site-footer" data-include="components/footer.html"></div>
 
-    <!-- This script loads the shared header and footer components. -->
+    <!-- This script loads the shared header and footer components and initializes interactive features. -->
     <script src="scripts/script.js"></script>
-
-    <!-- Vicunadator (Llama) Validator -->
-    <script src="https://divonbriesen.github.io/teaching/tools/standards-check.js" defer></script>
 </body>
 </html>

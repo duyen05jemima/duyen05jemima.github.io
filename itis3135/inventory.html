@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -10,46 +9,22 @@
     <link rel="icon" href="images/favicon.ico" type="image/x-icon">
     <link rel="stylesheet" href="styles/default.css">
 
+    <!-- Vicunadator (Llama) Validator -->
+    <script src="https://divonbriesen.github.io/teaching/tools/standards-check.js" defer></script>
+
     <!-- Accumulus script is placed last in the head as required. -->
-    <script src="https://lint.page/kit/4d0fe3.js"></script>
+    <script src="https://lint.page/kit/4d0fe3.js" crossorigin="anonymous"></script>
 </head>
 
 <body>
 
-    <!-- The site-header class styles the main heading and navigation area. -->
-    <header class="site-header">
-        <h1>Duyen Bachu's Disco Bunny | ITIS3135</h1>
-
-        <p class="tagline">
-            <em>Front-End Web Application Development</em>
-        </p>
-
-        <nav aria-label="Main navigation">
-            <ul>
-                <li><a href="index.html">Home</a></li>
-                <li><a href="contract.html">Contract</a></li>
-                <li><a href="survey.html">Survey</a></li>
-                <li><a href="cards.html">Playing Cards</a></li>
-                <li><a href="inventory.html">Inventory</a></li>
-                <li><a href="documentation.html">Instructions</a></li>
-                <li><a href="product.html">Product Landing</a></li>
-                <li><a href="introduction.html">Introduction</a></li>
-                <li><a href="about.html">About</a></li>
-                <li><a href="website_evaluations.html">Website Evaluations</a></li>
-            </ul>
-        </nav>
-
-        <nav class="secondary" aria-label="Other sites">
-            <ul>
-                <li><a href="../">Personal Home</a></li>
-                <li><a href="stuff/BaD%20PaGe%20!.htm">Crappy Page</a></li>
-            </ul>
-        </nav>
-    </header>
+    <!-- This div loads the shared header component so all course pages use the same navigation. -->
+    <div data-include="components/header.html"></div>
 
     <!-- The wide class controls the main content width and the lede class styles the introductory paragraph. -->
     <main class="wide">
 
+        <section>
         <h2>Disco Bunny Bakery Inventory</h2>
 
         <p class="lede">
@@ -160,35 +135,14 @@
 
         </div>
 
+        </section>
+
     </main>
 
-    <footer class="site-footer">
-
-        <nav aria-label="External profiles">
-            <a href="https://webpages.charlotte.edu/dbachu/">Charlotte</a> ·
-            <a href="https://duyen05jemima.github.io/">GitHub Pages</a> ·
-            <a href="https://github.com/duyen05jemima">GitHub</a>
-        </nav>
-
-        <p>
-            Designed by
-            <a href="duyenjemimadesigns.com/">Duyen Jemima Bachu Designs</a>
-            ©2026
-        </p>
-
-        <!-- This line identifies the current certification learning status without claiming an earned certificate. -->
-        <p>Certified in: HTML and CSS coursework (in progress).</p>
-
-        <p class="validation">
-            <a data-validator="html" href="https://validator.w3.org/nu/">HTML Validation</a> ·
-            <a data-validator="css" href="https://jigsaw.w3.org/css-validator/">CSS Validation</a> ·
-            <a data-validator="wave" href="https://wave.webaim.org/">Accessibility Check</a>
-        </p>
-
-    </footer>
+    <!-- This div loads the shared footer component so all course pages use the same footer. -->
+    <div data-include="components/footer.html"></div>
 
     <script src="scripts/HTMLInclude.min.js"></script>
-    <script src="https://divonbriesen.github.io/teaching/tools/standards-check.js" defer></script>
 
 </body>
 </html>

@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -11,18 +10,24 @@
     <link rel="stylesheet" href="styles/default.css">
     <link rel="icon" href="images/favicon.svg" type="image/svg+xml">
 
-    <!-- Accumulus (Cloud) Validator -->
+    <!-- Vicunadator (Llama) Validator -->
+    <script src="https://divonbriesen.github.io/teaching/tools/standards-check.js" defer></script>
+
+    <!-- Accumulus (Cloud) Validator: keep this last in the head. -->
     <script src="https://lint.page/kit/4d0fe3.js" crossorigin="anonymous"></script>
 </head>
 
 <body>
-    <!-- This div provides a location where JavaScript loads the shared header component. -->
-    <div id="site-header"></div>
+
+    <!-- This div is the insertion point where JavaScript loads the shared header; the site-header ID lets the script find it. -->
+    <div id="site-header" data-include="components/header.html"></div>
 
     <main>
+        <!-- The hero class styles the introductory section consistently across the website. -->
         <section class="hero">
             <h2>How It Works</h2>
 
+            <!-- The eyebrow class styles the short introductory label above the main heading. -->
             <p class="eyebrow">Your Bunny's Next Adventure Starts Here</p>
 
             <h3>Creating Your Bunny's Enrichment Experience</h3>
@@ -35,8 +40,10 @@
             </p>
         </section>
 
+        <!-- The welcome class groups the instructions and image into a consistently styled section. -->
         <section class="welcome">
-            <h2>Build Your Bunny's Adventure Kit</h2>
+            <!-- The section-title class gives this heading the underlined section style. -->
+            <h3 class="section-title">Build Your Bunny's Adventure Kit</h3>
 
             <p>
                 Start by exploring our product categories. You can
@@ -53,30 +60,33 @@
                 size, habits, and individual needs.
             </p>
 
+            <!-- The feature-image class applies consistent sizing, borders, and spacing to the business image. -->
             <img
                 src="images/bunny-adventure.jpg"
                 alt="Rabbit exploring an enrichment activity"
                 class="feature-image">
         </section>
 
+        <!-- The featured class separates and styles the three-step instructions. -->
         <section class="featured">
-            <h2>Three Simple Steps</h2>
+            <!-- The section-title class gives this heading the underlined section style. -->
+            <h3 class="section-title">Three Simple Steps</h3>
 
-            <h3>1. Explore</h3>
+            <h4>1. Explore</h4>
             <p>
                 Browse our collection and discover different enrichment
                 products. Look through the categories to find activities
                 that interest you and your rabbit.
             </p>
 
-            <h3>2. Choose</h3>
+            <h4>2. Choose</h4>
             <p>
                 Select products that fit your rabbit's preferences.
                 Consider a combination of tunnels, chew toys, and
                 foraging activities to create variety during playtime.
             </p>
 
-            <h3>3. Enjoy</h3>
+            <h4>3. Enjoy</h4>
             <p>
                 Introduce the new items gradually and supervise your
                 rabbit during play. Check toys regularly for damage
@@ -90,21 +100,24 @@
             </p>
         </section>
 
-        <!-- This section groups the FAQ questions and answers into an interactive accordion. -->
+        <!-- The welcome class gives the FAQ section the same styling as other welcome sections. -->
         <section class="welcome">
-            <h2>Frequently Asked Questions</h2>
+            <!-- The section-title class gives this heading the underlined section style. -->
+            <h3 class="section-title">Frequently Asked Questions</h3>
 
-            <!-- Each faq-item div groups one question with its answer. -->
+            <!-- Each faq-item div groups one question with its answer and spaces the pairs apart. -->
             <div class="faq-item">
-                <h3>
+                <h4>
+                    <!-- The faq-question class identifies this button for the JavaScript accordion feature. -->
                     <button
                         type="button"
                         class="faq-question"
                         aria-expanded="false">
-                        What products do you offer?
+                        What Products Do You Offer?
                     </button>
-                </h3>
+                </h4>
 
+                <!-- Each faq-answer div wraps an answer so JavaScript can show or hide it as one block. -->
                 <div class="faq-answer" hidden>
                     <p>
                         We feature play tunnels, rabbit-safe chew toys,
@@ -114,14 +127,14 @@
             </div>
 
             <div class="faq-item">
-                <h3>
+                <h4>
                     <button
                         type="button"
                         class="faq-question"
                         aria-expanded="false">
-                        How do I choose the right enrichment products?
+                        How Do I Choose the Right Enrichment Products?
                     </button>
-                </h3>
+                </h4>
 
                 <div class="faq-answer" hidden>
                     <p>
@@ -134,14 +147,14 @@
             </div>
 
             <div class="faq-item">
-                <h3>
+                <h4>
                     <button
                         type="button"
                         class="faq-question"
                         aria-expanded="false">
-                        Should I supervise my rabbit during playtime?
+                        Should I Supervise My Rabbit During Playtime?
                     </button>
-                </h3>
+                </h4>
 
                 <div class="faq-answer" hidden>
                     <p>
@@ -154,13 +167,10 @@
         </section>
     </main>
 
-    <!-- This div provides a location where JavaScript loads the shared footer component. -->
-    <div id="site-footer"></div>
+    <!-- This div is the insertion point where JavaScript loads the shared footer; the site-footer ID lets the script find it. -->
+    <div id="site-footer" data-include="components/footer.html"></div>
 
     <!-- This script loads shared components and initializes interactive features. -->
     <script src="scripts/script.js"></script>
-
-    <!-- Vicunadator (Llama) Validator -->
-    <script src="https://divonbriesen.github.io/teaching/tools/standards-check.js" defer></script>
 </body>
 </html>

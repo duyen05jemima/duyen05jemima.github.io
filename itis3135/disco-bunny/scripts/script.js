@@ -1,16 +1,17 @@
-
 /* ========================================
    Disco Bunny Burrow Beats
    Shared Components and Interactive Features
    ======================================== */
 
-/* Load a shared HTML component into the selected page element. */
-async function loadComponent(elementId, filePath) {
+/* Load the shared HTML component named in an element's data-include attribute. */
+async function loadComponent(elementId) {
     const element = document.getElementById(elementId);
 
     if (!element) {
         return;
     }
+
+    const filePath = element.dataset.include;
 
     try {
         const response = await fetch(filePath);
@@ -38,15 +39,18 @@ function setupProductFilter() {
     const productCategories = document.querySelectorAll(".product-category");
     const filterStatus = document.getElementById("filter-status");
 
+    /* Stop if the current page does not contain product filter elements. */
     if (filterButtons.length === 0 || productCategories.length === 0) {
         return;
     }
 
+    /* Add a click event to each product filter button. */
     filterButtons.forEach(function (button) {
         button.addEventListener("click", function () {
             const selectedFilter = button.dataset.filter;
             let visibleCount = 0;
 
+            /* Show matching categories and hide the others. */
             productCategories.forEach(function (category) {
                 const categoryName = category.dataset.category;
 
@@ -66,11 +70,12 @@ function setupProductFilter() {
                 filterButton.setAttribute("aria-pressed", String(isSelected));
             });
 
-            /* Tell visitors which product categories are displayed. */
+            /* Announce the number of categories currently displayed. */
             if (filterStatus) {
                 if (selectedFilter === "all") {
                     filterStatus.textContent =
-                        "Showing all product categories.";
+                        "Showing all " + visibleCount +
+                        " product categories.";
                 } else {
                     filterStatus.textContent =
                         "Showing " + visibleCount +
@@ -89,17 +94,22 @@ function setupProductFilter() {
 function setupFAQ() {
     const faqQuestions = document.querySelectorAll(".faq-question");
 
+    /* Add a click event to each FAQ question button. */
     faqQuestions.forEach(function (question) {
         question.addEventListener("click", function () {
+
+            /* Find the answer directly following the question heading. */
             const answer = question.parentElement.nextElementSibling;
 
             if (!answer) {
                 return;
             }
 
+            /* Check whether the answer is currently expanded. */
             const isExpanded =
                 question.getAttribute("aria-expanded") === "true";
 
+            /* Update the expanded state and show or hide the answer. */
             question.setAttribute("aria-expanded", String(!isExpanded));
             answer.hidden = isExpanded;
         });
@@ -117,11 +127,13 @@ function setupSlideshow() {
     const previousButton = document.getElementById("previous-slide");
     const nextButton = document.getElementById("next-slide");
 
+    /* Stop if the current page does not contain slideshow elements. */
     if (!slideshowImage || !slideshowCaption ||
         !previousButton || !nextButton) {
         return;
     }
 
+    /* Store the slideshow images, alternative text, and captions. */
     const slides = [
         {
             image: "images/bunny-play.jpg",
@@ -147,7 +159,7 @@ function setupSlideshow() {
 
     let currentSlide = 0;
 
-    /* Update the image, alternative text, and caption. */
+    /* Display the selected image and update its caption and alternative text. */
     function showSlide(index) {
         currentSlide = (index + slides.length) % slides.length;
 
@@ -156,10 +168,12 @@ function setupSlideshow() {
         slideshowCaption.textContent = slides[currentSlide].caption;
     }
 
+    /* Display the previous image when the previous button is clicked. */
     previousButton.addEventListener("click", function () {
         showSlide(currentSlide - 1);
     });
 
+    /* Display the next image when the next button is clicked. */
     nextButton.addEventListener("click", function () {
         showSlide(currentSlide + 1);
     });
@@ -171,10 +185,10 @@ function setupSlideshow() {
 
 document.addEventListener("DOMContentLoaded", async function () {
 
-    /* Load the shared header and footer before activating the page features. */
+    /* Load the shared header and footer before activating page features. */
     await Promise.all([
-        loadComponent("site-header", "components/header.html"),
-        loadComponent("site-footer", "components/footer.html")
+        loadComponent("site-header"),
+        loadComponent("site-footer")
     ]);
 
     /* Activate interactive features when their page elements exist. */

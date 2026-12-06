@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -11,18 +10,24 @@
     <link rel="stylesheet" href="styles/default.css">
     <link rel="icon" href="images/favicon.svg" type="image/svg+xml">
 
-    <!-- Accumulus (Cloud) Validator -->
+    <!-- Vicunadator (Llama) Validator -->
+    <script src="https://divonbriesen.github.io/teaching/tools/standards-check.js" defer></script>
+
+    <!-- Accumulus (Cloud) Validator: keep this last in the head. -->
     <script src="https://lint.page/kit/4d0fe3.js" crossorigin="anonymous"></script>
 </head>
 
 <body>
-    <!-- This div provides a location where JavaScript loads the shared header component. -->
-    <div id="site-header"></div>
+
+    <!-- This div is the insertion point where JavaScript loads the shared header; the site-header ID lets the script find it. -->
+    <div id="site-header" data-include="components/header.html"></div>
 
     <main>
+        <!-- The hero class styles the introductory section consistently across the website. -->
         <section class="hero">
             <h2>Hours</h2>
 
+            <!-- The eyebrow class styles the short introductory label above the main heading. -->
             <p class="eyebrow">There's Always Time for Bunny Fun</p>
 
             <h3>When to Visit Our Burrow</h3>
@@ -35,8 +40,10 @@
             </p>
         </section>
 
+        <!-- The welcome class groups the weekly hours table and related information for consistent section styling. -->
         <section class="welcome">
-            <h2>Our Weekly Hours</h2>
+            <!-- The section-title class gives this heading the underlined section style. -->
+            <h3 class="section-title">Our Weekly Hours</h3>
 
             <p>
                 Disco Bunny Burrow Beats welcomes customers throughout
@@ -47,6 +54,7 @@
 
             <table>
                 <caption>Regular Business Hours</caption>
+
                 <thead>
                     <tr>
                         <th scope="col">Day</th>
@@ -61,31 +69,37 @@
                         <td>10:00 AM</td>
                         <td>6:00 PM</td>
                     </tr>
+
                     <tr>
                         <th scope="row">Tuesday</th>
                         <td>10:00 AM</td>
                         <td>6:00 PM</td>
                     </tr>
+
                     <tr>
                         <th scope="row">Wednesday</th>
                         <td>10:00 AM</td>
                         <td>6:00 PM</td>
                     </tr>
+
                     <tr>
                         <th scope="row">Thursday</th>
                         <td>10:00 AM</td>
                         <td>6:00 PM</td>
                     </tr>
+
                     <tr>
                         <th scope="row">Friday</th>
                         <td>10:00 AM</td>
                         <td>7:00 PM</td>
                     </tr>
+
                     <tr>
                         <th scope="row">Saturday</th>
                         <td>11:00 AM</td>
                         <td>5:00 PM</td>
                     </tr>
+
                     <tr>
                         <th scope="row">Sunday</th>
                         <td colspan="2">Closed</td>
@@ -100,14 +114,17 @@
                 new enrichment ideas for the upcoming week.
             </p>
 
+            <!-- The feature-image class applies consistent sizing, borders, and spacing to the business image. -->
             <img
                 src="images/bunny-hours.jpg"
                 alt="Rabbit enjoying an indoor play area"
                 class="feature-image">
         </section>
 
+        <!-- The featured class separates and styles the additional customer service information. -->
         <section class="featured">
-            <h2>Need a Little Extra Help?</h2>
+            <!-- The section-title class gives this heading the underlined section style. -->
+            <h3 class="section-title">Need a Little Extra Help?</h3>
 
             <p>
                 If you have questions about our products or need help
@@ -123,13 +140,10 @@
         </section>
     </main>
 
-    <!-- This div provides a location where JavaScript loads the shared footer component. -->
-    <div id="site-footer"></div>
+    <!-- This div is the insertion point where JavaScript loads the shared footer; the site-footer ID lets the script find it. -->
+    <div id="site-footer" data-include="components/footer.html"></div>
 
-    <!-- This script loads the shared header and footer components. -->
+    <!-- This script loads the shared header and footer components and initializes interactive features. -->
     <script src="scripts/script.js"></script>
-
-    <!-- Vicunadator (Llama) Validator -->
-    <script src="https://divonbriesen.github.io/teaching/tools/standards-check.js" defer></script>
 </body>
 </html>
