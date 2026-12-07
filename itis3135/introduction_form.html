@@ -13,7 +13,10 @@
     <link rel="stylesheet" href="styles/default.css">
     <link rel="icon" href="images/favicon.ico" type="image/x-icon">
 
-    <!-- Accumulus validation script. -->
+    <!-- Vicunadator (Llama) validation script. -->
+    <script src="https://divonbriesen.github.io/teaching/tools/standards-check.js" defer></script>
+
+    <!-- Accumulus validation script: keep this last in the head. -->
     <script src="https://lint.page/kit/4d0fe3.js" crossorigin="anonymous"></script>
 </head>
 
@@ -59,9 +62,10 @@
                     placeholder="Enter your acknowledgment statement"
                     required>I understand that this is a public document, and I won’t put anything here I wouldn’t want anyone to see.</textarea>
 
-                <label for="acknowledgmentDate">Acknowledgment Date *</label>
-                <input type="date" id="acknowledgmentDate"
-                    name="acknowledgmentDate" value="2026-08-25" required>
+                <label for="acknowledgmentDate">Acknowledgment Date * (YYYY-MM-DD)</label>
+                <input type="text" id="acknowledgmentDate"
+                    name="acknowledgmentDate" value="2026-08-25"
+                    placeholder="YYYY-MM-DD" pattern="\d{4}-\d{2}-\d{2}" required>
 
                 <label for="adjectives">Mascot Adjective *</label>
                 <input type="text" id="adjectives" name="adjectives"
@@ -81,16 +85,18 @@
                 <legend>Picture Information</legend>
 
                 <p>
-                    Your Disco Bunny image will be displayed by default.
+                    Your bunny image will be displayed by default.
                     You may upload your own picture to replace it.
                 </p>
 
                 <figure>
                     <img id="image-preview"
-                        src="images/disco-bunny.svg"
-                        alt="Illustrated Disco Bunny mascot wearing sunglasses"
+                        src="images/bunny.png"
+                        alt="White bunny mascot with bows on its ears"
                         width="160" height="160">
-                    <figcaption>Current default picture</figcaption>
+                    <figcaption>
+                        Disco Bunny, the mascot of my course website.
+                    </figcaption>
                 </figure>
 
                 <label for="picture">Upload Your Own Picture (optional)</label>
@@ -99,12 +105,12 @@
 
                 <label for="pictureAlt">Picture Alternative Text *</label>
                 <input type="text" id="pictureAlt" name="pictureAlt"
-                    value="Illustrated Disco Bunny mascot wearing sunglasses"
+                    value="White bunny mascot with bows on its ears"
                     placeholder="Describe your picture" required>
 
                 <label for="caption">Picture Caption *</label>
                 <input type="text" id="caption" name="caption"
-                    value="Random Picture of me!!"
+                    value="Disco Bunny, the mascot of my course website."
                     placeholder="Write a caption for your picture" required>
             </fieldset>
 
@@ -114,27 +120,31 @@
                 <label for="personalStatement">Personal Statement *</label>
                 <textarea id="personalStatement" name="personalStatement"
                     rows="5" placeholder="Tell us about yourself"
-                    required>Hi, my name is Duyen (you can call me DJ or Jemima), and I am a third-year student at UNC Charlotte. I am a Computer Science major with a concentration in Systems and Networks. Outside of school, I like to bake, play sports, and spend time with my friends.</textarea>
+                    required>Hi, my name is Duyen (you can call me DJ or Jemima), and I am a senior at UNC Charlotte. I am a Computer Science major with a concentration in Cybersecurity. Outside of school, I like to bake, play sports, and spend time with my friends.</textarea>
 
                 <label for="personalBackground">Personal Background *</label>
                 <textarea id="personalBackground" name="personalBackground"
-                    required>I was raised in Bengaluru, Karnataka, India, and moved to North Carolina six years ago.</textarea>
+                    required>I was raised in Bengaluru, KA, India, and moved to North Carolina several years ago.</textarea>
 
                 <label for="professionalBackground">Professional Background *</label>
                 <textarea id="professionalBackground"
-                    name="professionalBackground" required>None currently.</textarea>
+                    name="professionalBackground" required>I have experience working on academic and team-based software development projects. I am continuing to build my technical and professional skills.</textarea>
 
                 <label for="academicBackground">Academic Background *</label>
                 <textarea id="academicBackground" name="academicBackground"
-                    required>I am currently pursuing a Bachelor's Degree in Computer Science.</textarea>
+                    required>I am currently pursuing a Bachelor's Degree in Computer Science with a concentration in Cybersecurity and minors in Mathematics and Software Systems. I plan to graduate in Spring 2027.</textarea>
 
                 <label for="primaryWorkComputer">Primary Work Computer *</label>
                 <textarea id="primaryWorkComputer" name="primaryWorkComputer"
-                    required>Lenovo Slim 7 Pro X, Windows 11 25H2.</textarea>
+                    required>Lenovo Slim 7 Pro X, Windows 11.</textarea>
+
+                <label for="alternateComputer">Alternate Computer *</label>
+                <textarea id="alternateComputer" name="alternateComputer"
+                    required>None currently.</textarea>
 
                 <label for="primaryWorkLocation">Primary Work Location *</label>
                 <textarea id="primaryWorkLocation" name="primaryWorkLocation"
-                    required>Walis dorm.</textarea>
+                    required>UNC Charlotte campus.</textarea>
 
                 <label for="alternateComputerLocation">
                     Backup Work Computer and Location *
@@ -157,7 +167,6 @@
                     and reason for taking it.
                 </p>
 
-                <!-- JavaScript uses course-entry to collect course information. -->
                 <div id="courses-container">
 
                     <div class="course-entry">
@@ -186,6 +195,10 @@
                                 placeholder="Why are you taking this course?"
                                 required>To get more experience with web development.</textarea>
                         </label>
+
+                        <button type="button" class="remove-course">
+                            Remove Course
+                        </button>
                     </div>
 
                     <div class="course-entry">
@@ -410,15 +423,12 @@
 
             <p>* Required fields</p>
 
-            <!-- Form buttons -->
             <div class="form-buttons">
 
-                <!-- M12 buttons -->
                 <button type="submit">Submit</button>
                 <button type="reset">Reset</button>
                 <button type="button" id="clear-form">Clear</button>
 
-                <!-- M13 buttons -->
                 <button type="button" id="generate-html">
                     Generate HTML
                 </button>
@@ -435,7 +445,6 @@
 
         </form>
 
-        <!-- Generated code appears here. -->
         <section id="generated-output" aria-live="polite">
             <h3>Generated Output</h3>
 
@@ -449,12 +458,10 @@
 
     </main>
 
-    <!-- This div loads the shared footer component. -->
     <div data-include="components/footer.html"></div>
 
     <script src="scripts/HTMLInclude.min.js"></script>
     <script src="scripts/introduction.js"></script>
-    <script src="https://divonbriesen.github.io/teaching/tools/standards-check.js" defer></script>
 
 </body>
 </html>

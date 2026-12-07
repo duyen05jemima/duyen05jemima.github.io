@@ -8,19 +8,19 @@ document.addEventListener("DOMContentLoaded", function () {
     const pictureInput = document.getElementById("picture");
     const imagePreview = document.getElementById("image-preview");
 
-    // M13 buttons and output container.
     const generateHTMLButton = document.getElementById("generate-html");
     const generateJSONButton = document.getElementById("generate-json");
     const generateXMLButton = document.getElementById("generate-xml");
     const outputContainer = document.getElementById("output-container");
 
-    // Store original form values for the Reset button.
     const originalCoursesHTML = coursesContainer.innerHTML;
-    const defaultImage = "images/disco-bunny.svg";
+    const defaultImage = "images/bunny.png";
+    const defaultImageAlt =
+        "White bunny mascot with bows on its ears";
 
     let uploadedImage = "";
 
-    // Escape user input before inserting it into HTML.
+    // Escapes special HTML characters before inserting user input.
     function escapeHTML(value) {
         return String(value).replace(/[&<>"']/g, function (character) {
             const characters = {
@@ -35,7 +35,7 @@ document.addEventListener("DOMContentLoaded", function () {
         });
     }
 
-    // Escape special characters for XML.
+    // Escapes special XML characters.
     function escapeXML(value) {
         return String(value).replace(/[&<>"']/g, function (character) {
             const characters = {
@@ -50,12 +50,15 @@ document.addEventListener("DOMContentLoaded", function () {
         });
     }
 
-    // Check that a URL uses HTTP or HTTPS.
+    // Allows only HTTP and HTTPS links.
     function safeURL(value) {
         try {
             const url = new URL(value);
 
-            if (url.protocol === "http:" || url.protocol === "https:") {
+            if (
+                url.protocol === "http:" ||
+                url.protocol === "https:"
+            ) {
                 return escapeHTML(url.href);
             }
         } catch (error) {
@@ -65,12 +68,13 @@ document.addEventListener("DOMContentLoaded", function () {
         return "";
     }
 
-    // Get the value of a form field.
+    // Gets the current value of a form field.
     function getValue(id) {
-        return document.getElementById(id).value.trim();
+        const field = document.getElementById(id);
+        return field ? field.value.trim() : "";
     }
 
-    // Convert the date into month/day/year format.
+    // Formats the acknowledgment date for the introduction page.
     function formatDate(dateValue) {
         if (!dateValue) {
             return "";
@@ -80,9 +84,28 @@ document.addEventListener("DOMContentLoaded", function () {
         return `${Number(parts[1])}/${Number(parts[2])}/${parts[0]}`;
     }
 
-    // Update course numbers after adding or removing a course.
+    // Makes sure every course has a Remove Course button.
+    function ensureRemoveButtons() {
+        const entries =
+            coursesContainer.querySelectorAll(".course-entry");
+
+        entries.forEach(function (entry) {
+            if (!entry.querySelector(".remove-course")) {
+                const removeButton = document.createElement("button");
+
+                removeButton.type = "button";
+                removeButton.className = "remove-course";
+                removeButton.textContent = "Remove Course";
+
+                entry.appendChild(removeButton);
+            }
+        });
+    }
+
+    // Updates course headings after adding or removing courses.
     function updateCourseNumbers() {
-        const entries = coursesContainer.querySelectorAll(".course-entry");
+        const entries =
+            coursesContainer.querySelectorAll(".course-entry");
 
         entries.forEach(function (entry, index) {
             const heading = entry.querySelector("h4");
@@ -93,7 +116,7 @@ document.addEventListener("DOMContentLoaded", function () {
         });
     }
 
-    // Create a new course entry.
+    // Adds another course entry to the form.
     function addCourse() {
         const courseNumber =
             coursesContainer.querySelectorAll(".course-entry").length + 1;
@@ -138,10 +161,9 @@ document.addEventListener("DOMContentLoaded", function () {
         updateCourseNumbers();
     }
 
-    // Add a course when the button is clicked.
     addCourseButton.addEventListener("click", addCourse);
 
-    // Remove a course when its button is clicked.
+    // Removes a course when its Remove Course button is clicked.
     coursesContainer.addEventListener("click", function (event) {
         if (event.target.classList.contains("remove-course")) {
             const entries =
@@ -156,13 +178,14 @@ document.addEventListener("DOMContentLoaded", function () {
         }
     });
 
-    // Preview an uploaded picture.
+    // Displays an uploaded image in the preview.
     pictureInput.addEventListener("change", function () {
         const file = pictureInput.files[0];
 
         if (!file) {
             uploadedImage = "";
             imagePreview.src = defaultImage;
+            imagePreview.alt = defaultImageAlt;
             return;
         }
 
@@ -171,6 +194,7 @@ document.addEventListener("DOMContentLoaded", function () {
             pictureInput.value = "";
             uploadedImage = "";
             imagePreview.src = defaultImage;
+            imagePreview.alt = defaultImageAlt;
             return;
         }
 
@@ -186,12 +210,13 @@ document.addEventListener("DOMContentLoaded", function () {
             pictureInput.value = "";
             uploadedImage = "";
             imagePreview.src = defaultImage;
+            imagePreview.alt = defaultImageAlt;
         };
 
         reader.readAsDataURL(file);
     });
 
-    // Clear all fields and leave one empty course entry.
+    // Clears all fields and leaves one empty course entry.
     clearButton.addEventListener("click", function () {
         form.querySelectorAll("input, textarea").forEach(function (field) {
             field.value = "";
@@ -225,19 +250,22 @@ document.addEventListener("DOMContentLoaded", function () {
                         placeholder="Why are you taking this course?"
                         required></textarea>
                 </label>
+
+                <button type="button" class="remove-course">
+                    Remove Course
+                </button>
             </div>
         `;
 
         uploadedImage = "";
         imagePreview.src = defaultImage;
-        imagePreview.alt =
-            "Illustrated Disco Bunny mascot wearing sunglasses";
+        imagePreview.alt = defaultImageAlt;
 
         outputContainer.innerHTML = "";
         updateCourseNumbers();
     });
 
-    // Restore the original prefilled form when Reset is clicked.
+    // Restores the original form values when Reset is clicked.
     form.addEventListener("reset", function (event) {
         event.preventDefault();
 
@@ -251,16 +279,17 @@ document.addEventListener("DOMContentLoaded", function () {
             }
         });
 
+        ensureRemoveButtons();
+
         uploadedImage = "";
         imagePreview.src = defaultImage;
-        imagePreview.alt =
-            "Illustrated Disco Bunny mascot wearing sunglasses";
+        imagePreview.alt = defaultImageAlt;
 
         outputContainer.innerHTML = "";
         updateCourseNumbers();
     });
 
-    // Collect the six footer links.
+    // Collects all footer profile links.
     function getFooterLinks() {
         const links = [];
 
@@ -274,7 +303,7 @@ document.addEventListener("DOMContentLoaded", function () {
         return links;
     }
 
-    // Collect all course information.
+    // Collects all courses currently entered in the form.
     function getCourses() {
         const entries =
             coursesContainer.querySelectorAll(".course-entry");
@@ -296,7 +325,7 @@ document.addEventListener("DOMContentLoaded", function () {
         });
     }
 
-    // Collect all current form information.
+    // Collects the latest information from every form field.
     function collectFormData() {
         const firstName = getValue("firstName");
         const middleName = getValue("middleName");
@@ -336,6 +365,7 @@ document.addEventListener("DOMContentLoaded", function () {
                 professional: getValue("professionalBackground"),
                 academic: getValue("academicBackground"),
                 primaryWorkComputer: getValue("primaryWorkComputer"),
+                alternateComputer: getValue("alternateComputer"),
                 primaryWorkLocation: getValue("primaryWorkLocation"),
                 alternateComputerLocation:
                     getValue("alternateComputerLocation"),
@@ -358,7 +388,7 @@ document.addEventListener("DOMContentLoaded", function () {
         };
     }
 
-    // Check that all six profile links have valid URLs.
+    // Checks that all profile links use valid HTTP or HTTPS URLs.
     function validateLinks(links) {
         for (const link of links) {
             if (!safeURL(link.url)) {
@@ -372,7 +402,7 @@ document.addEventListener("DOMContentLoaded", function () {
         return true;
     }
 
-    // Validate the form before generating output.
+    // Checks required form fields and profile links.
     function validateForm() {
         if (!form.checkValidity()) {
             form.reportValidity();
@@ -380,21 +410,22 @@ document.addEventListener("DOMContentLoaded", function () {
         }
 
         const data = collectFormData();
-
         return validateLinks(data.links);
     }
 
-    // Create the seven background bullet points.
+    // Creates the background list for the introduction page.
     function createBackgroundHTML(background) {
         const backgroundItems = [
             ["Personal Background", background.personal],
             ["Professional Background", background.professional],
             ["Academic Background", background.academic],
             ["Primary Work Computer", background.primaryWorkComputer],
+            ["Alternate Computer", background.alternateComputer],
             ["Primary Work Location", background.primaryWorkLocation],
-            ["Backup Work Computer and Location",
-                background.alternateComputerLocation],
-            ["Interests and Hobbies", background.interests]
+            [
+                "Backup Work Computer and Location",
+                background.alternateComputerLocation
+            ]
         ];
 
         return backgroundItems.map(function (item) {
@@ -407,7 +438,7 @@ document.addEventListener("DOMContentLoaded", function () {
         }).join("");
     }
 
-    // Create the course list.
+    // Creates the nested course list.
     function createCoursesHTML(courses) {
         return courses.map(function (course) {
             const courseName =
@@ -415,18 +446,20 @@ document.addEventListener("DOMContentLoaded", function () {
 
             return `
                 <li>
-                    ${escapeHTML(courseName)}:
+                    <strong>${escapeHTML(courseName)}:</strong>
                     ${escapeHTML(course.reasonForTaking)}
                 </li>
             `;
         }).join("");
     }
 
-    // Create the footer profile links.
+    // Creates the footer profile links.
     function createLinksHTML(links) {
         return links.map(function (link) {
+            const url = safeURL(link.url);
+
             return `
-                <a href="${safeURL(link.url)}" target="_blank"
+                <a href="${url}" target="_blank"
                     rel="noopener noreferrer">
                     ${escapeHTML(link.label)}
                 </a>
@@ -434,7 +467,7 @@ document.addEventListener("DOMContentLoaded", function () {
         }).join(" | ");
     }
 
-    // Create optional sections only when they contain information.
+    // Adds optional information only when the user entered it.
     function createOptionalHTML(additionalInformation) {
         const optionalItems = [];
 
@@ -455,69 +488,72 @@ document.addEventListener("DOMContentLoaded", function () {
         return optionalItems.join("");
     }
 
-    // Build the Introduction page HTML.
+    // Builds the introduction page using the current form information.
     function buildIntroductionHTML(data) {
         const mascotName =
             `${data.mascot.adjective} ${data.mascot.animal}`;
 
         return `
-            <h2>Introduction Form</h2>
+            <h2>Introduction</h2>
 
-            <h6 class="intro-name">
-                ${escapeHTML(data.fullName)}
-                ${escapeHTML(data.mascot.divider)}
-                ${escapeHTML(mascotName)}
-            </h6>
+            <section aria-labelledby="intro-heading">
+                <h6 id="intro-heading" class="intro-name">
+                    ${escapeHTML(data.firstName)}
+                    ${data.nickname ? "'" + escapeHTML(data.nickname) + "'" : ""}
+                    ${escapeHTML(data.lastName)}
+                    ${escapeHTML(data.mascot.divider)}
+                    ${escapeHTML(mascotName)}
+                </h6>
 
-            <figure>
-                <img src="${escapeHTML(data.picture.source)}"
-                    alt="${escapeHTML(data.picture.alt)}"
-                    width="160" height="160">
-                <figcaption>
-                    ${escapeHTML(data.picture.caption)}
-                </figcaption>
-            </figure>
+                <figure>
+                    <img src="${escapeHTML(data.picture.source)}"
+                        alt="${escapeHTML(data.picture.alt)}"
+                        width="160" height="160">
+                    <figcaption>
+                        ${escapeHTML(data.picture.caption)}
+                    </figcaption>
+                </figure>
 
-            <p>
-                ${escapeHTML(data.acknowledgment)}
-                - ${escapeHTML(data.firstName.charAt(0))}.
-                ${escapeHTML(data.lastName.charAt(0))}.
-                ${escapeHTML(data.formattedDate)}
-            </p>
+                <p>${escapeHTML(data.personalStatement)}</p>
+            </section>
 
-            <p>${escapeHTML(data.personalStatement)}</p>
+            <section aria-labelledby="background-heading">
+                <h3 id="background-heading">My Background</h3>
+                <ul>
+                    ${createBackgroundHTML(data.background)}
+                </ul>
+            </section>
 
-            <ul>
-                ${createBackgroundHTML(data.background)}
-            </ul>
+            <section aria-labelledby="courses-heading">
+                <h3 id="courses-heading">Courses I'm Taking, and Why</h3>
+                <ol>
+                    <li>
+                        Current Courses
+                        <ol>
+                            ${createCoursesHTML(data.courses)}
+                        </ol>
+                    </li>
+                </ol>
+            </section>
 
-            <h3>Courses I'm Taking</h3>
-
-            <ul>
-                <li>
-                    <strong>Courses I'm Taking, and Why:</strong>
-                    <ol>
-                        ${createCoursesHTML(data.courses)}
-                    </ol>
-                </li>
-            </ul>
-
-            <h3>My Favorite Quote</h3>
-
-            <blockquote>
-                <p>${escapeHTML(data.favoriteQuote.quote)}</p>
-                <p>- ${escapeHTML(data.favoriteQuote.author)}</p>
-            </blockquote>
+            <section aria-labelledby="quote-heading">
+                <h3 id="quote-heading">My Favorite Quote</h3>
+                <blockquote>
+                    <p>${escapeHTML(data.favoriteQuote.quote)}</p>
+                    <p>- ${escapeHTML(data.favoriteQuote.author)}</p>
+                </blockquote>
+            </section>
 
             ${createOptionalHTML(data.additionalInformation)}
 
-            <h3>My Links</h3>
-            <p>${createLinksHTML(data.links)}</p>
-
-            <p>
-                Explore my <a href="index.html">course projects</a>
-                or visit my <a href="../">personal homepage</a>.
-            </p>
+            <section aria-label="Additional website links">
+                <h3>My Links</h3>
+                <p>${createLinksHTML(data.links)}</p>
+                <p>
+                    Explore my <a href="index.html">course projects</a>
+                    or visit my <a href="../">personal homepage</a>.
+                </p>
+            </section>
 
             <p>
                 <a href="#" id="start-over">
@@ -527,7 +563,8 @@ document.addEventListener("DOMContentLoaded", function () {
         `;
     }
 
-    // Display generated code in a textarea.
+    // Displays generated source code in a text area.
+    // Clicking the same generator again updates its existing text area.
     function showOutput(type, title, content) {
         const sectionId = `${type}-output-section`;
         const textareaId = `${type}-output`;
@@ -549,7 +586,10 @@ document.addEventListener("DOMContentLoaded", function () {
             textarea.id = textareaId;
             textarea.rows = 20;
             textarea.readOnly = true;
-            textarea.setAttribute("aria-label", `${title} generated code`);
+            textarea.setAttribute(
+                "aria-label",
+                `${title} generated code`
+            );
 
             section.appendChild(heading);
             section.appendChild(label);
@@ -566,27 +606,56 @@ document.addEventListener("DOMContentLoaded", function () {
         });
     }
 
-    // Generate a complete HTML document as text.
+    // Generates the complete HTML source code.
     function generateHTML(data) {
         const pageTitle =
-            "Duyen Bachu’s Disco Bunny | ITIS3135 | Introduction Form";
+            `${data.fullName}'s ${data.mascot.adjective} ${data.mascot.animal} | ITIS3135 | Introduction`;
+
+        const description =
+            `Introduction to ${data.fullName}, a student at UNC Charlotte.`;
 
         return `<!DOCTYPE html>
 <html lang="en">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description"
+        content="${escapeHTML(description)}">
     <title>${escapeHTML(pageTitle)}</title>
+    <link rel="stylesheet" href="styles/default.css">
+    <link rel="icon" href="images/favicon.ico" type="image/x-icon">
+
+    <!-- Vicunadator (Llama) validation script. -->
+    <script src="https://divonbriesen.github.io/teaching/tools/standards-check.js" defer><\/script>
+
+    <!-- Accumulus validation script: keep this last in the head. -->
+    <script src="https://lint.page/kit/4d0fe3.js" crossorigin="anonymous"><\/script>
 </head>
 <body>
-    <main>
+    <div data-include="components/header.html"><\/div>
+
+    <main id="main-content">
 ${buildIntroductionHTML(data)}
     </main>
+
+    <div data-include="components/footer.html"><\/div>
+
+    <script src="scripts/HTMLInclude.min.js"><\/script>
+    <script>
+        const startOverLink = document.getElementById("start-over");
+
+        if (startOverLink) {
+            startOverLink.addEventListener("click", function (event) {
+                event.preventDefault();
+                window.location.reload();
+            });
+        }
+    <\/script>
 </body>
 </html>`;
     }
 
-    // Generate JSON using the Introduction Form assignment field names.
+    // Generates nicely formatted JSON using the current form values.
     function generateJSON(data) {
         const introductionData = {
             firstName: data.firstName,
@@ -595,7 +664,7 @@ ${buildIntroductionHTML(data)}
             lastName: data.lastName,
 
             acknowledgment: data.acknowledgment,
-            acknowledgmentDate: data.formattedDate,
+            acknowledgmentDate: data.acknowledgmentDate,
 
             prettyNameDivider: data.mascot.divider,
             adjectives: data.mascot.adjective,
@@ -605,15 +674,16 @@ ${buildIntroductionHTML(data)}
             pictureAlt: data.picture.alt,
             caption: data.picture.caption,
 
-            personalInfo: data.personalStatement,
-            personalBackground: data.background.personal,
-            professionalBackground: data.background.professional,
-            academicBackground: data.background.academic,
-            primaryWorkComputer: data.background.primaryWorkComputer,
-            primaryWorkLocation: data.background.primaryWorkLocation,
-            alternateComputerLocation:
-                data.background.alternateComputerLocation,
-            interests: data.background.interests,
+            personalInfo: {
+                statement: data.personalStatement,
+                personalBackground: data.background.personal,
+                professionalBackground: data.background.professional,
+                academicBackground: data.background.academic,
+                primaryWorkComputer: data.background.primaryWorkComputer,
+                primaryWorkLocation: data.background.primaryWorkLocation,
+                alternateComputerLocation:
+                    data.background.alternateComputerLocation
+            },
 
             courses: data.courses,
 
@@ -621,7 +691,8 @@ ${buildIntroductionHTML(data)}
             quoteAuthor: data.favoriteQuote.author,
 
             funnyItem: data.additionalInformation.funnyItem,
-            somethingToShare: data.additionalInformation.somethingToShare,
+            somethingToShare:
+                data.additionalInformation.somethingToShare,
 
             footerLinks: data.links
         };
@@ -629,26 +700,28 @@ ${buildIntroductionHTML(data)}
         return JSON.stringify(introductionData, null, 4);
     }
 
-    // Generate XML elements safely.
-    function xmlElement(name, value) {
-        return `    <${name}>${escapeXML(value)}</${name}>`;
+    // Creates one properly escaped XML element.
+    function xmlElement(name, value, indentation) {
+        const spaces = indentation || "    ";
+
+        return `${spaces}<${name}>${escapeXML(value)}</${name}>`;
     }
 
-    // Generate XML from the current form information.
+    // Generates XML using the current form values.
     function generateXML(data) {
         const coursesXML = data.courses.map(function (course) {
             return `        <course>
-${xmlElement("department", course.department)}
-${xmlElement("courseNumber", course.courseNumber)}
-${xmlElement("courseTitle", course.courseTitle)}
-${xmlElement("reasonForTaking", course.reasonForTaking)}
+${xmlElement("department", course.department, "            ")}
+${xmlElement("courseNumber", course.courseNumber, "            ")}
+${xmlElement("courseTitle", course.courseTitle, "            ")}
+${xmlElement("reasonForTaking", course.reasonForTaking, "            ")}
         </course>`;
         }).join("\n");
 
         const linksXML = data.links.map(function (link) {
             return `        <link>
-${xmlElement("label", link.label)}
-${xmlElement("url", link.url)}
+${xmlElement("label", link.label, "            ")}
+${xmlElement("url", link.url, "            ")}
         </link>`;
         }).join("\n");
 
@@ -679,13 +752,16 @@ ${xmlElement("alt", data.picture.alt)}
 ${xmlElement("caption", data.picture.caption)}
     </picture>
 
-    <personalStatement>${escapeXML(data.personalStatement)}</personalStatement>
+    <personalStatement>
+${escapeXML(data.personalStatement)}
+    </personalStatement>
 
     <background>
 ${xmlElement("personalBackground", data.background.personal)}
 ${xmlElement("professionalBackground", data.background.professional)}
 ${xmlElement("academicBackground", data.background.academic)}
 ${xmlElement("primaryWorkComputer", data.background.primaryWorkComputer)}
+${xmlElement("alternateComputer", data.background.alternateComputer)}
 ${xmlElement("primaryWorkLocation", data.background.primaryWorkLocation)}
 ${xmlElement("alternateComputerLocation", data.background.alternateComputerLocation)}
 ${xmlElement("interests", data.background.interests)}
@@ -711,61 +787,56 @@ ${linksXML}
 </introduction>`;
     }
 
-    // Generate HTML when the Generate HTML button is clicked.
+    // Generate HTML when the HTML button is clicked.
     generateHTMLButton.addEventListener("click", function () {
         if (!validateForm()) {
             return;
         }
 
         const data = collectFormData();
-        const htmlCode = generateHTML(data);
-
-        showOutput("html", "Generated HTML", htmlCode);
+        showOutput("html", "Generated HTML", generateHTML(data));
     });
 
-    // Generate JSON when the Generate JSON button is clicked.
+    // Generate JSON when the JSON button is clicked.
     generateJSONButton.addEventListener("click", function () {
         if (!validateForm()) {
             return;
         }
 
         const data = collectFormData();
-        const jsonCode = generateJSON(data);
-
-        showOutput("json", "Generated JSON", jsonCode);
+        showOutput("json", "Generated JSON", generateJSON(data));
     });
 
-    // Generate XML when the Generate XML button is clicked.
+    // Generate XML when the XML button is clicked.
     generateXMLButton.addEventListener("click", function () {
         if (!validateForm()) {
             return;
         }
 
         const data = collectFormData();
-        const xmlCode = generateXML(data);
-
-        showOutput("xml", "Generated XML", xmlCode);
+        showOutput("xml", "Generated XML", generateXML(data));
     });
 
-    // Generate the completed Introduction page.
+    // Generates the introduction page when Submit is clicked.
     function generateIntroduction() {
         const data = collectFormData();
 
         main.innerHTML = buildIntroductionHTML(data);
 
         document.title =
-            "Duyen Bachu’s Disco Bunny | ITIS3135 | Introduction Form";
+            `${data.fullName}'s ${data.mascot.adjective} ${data.mascot.animal} | ITIS3135 | Introduction`;
 
-        document.getElementById("start-over").addEventListener(
-            "click",
-            function (event) {
+        const startOverLink = document.getElementById("start-over");
+
+        if (startOverLink) {
+            startOverLink.addEventListener("click", function (event) {
                 event.preventDefault();
                 window.location.reload();
-            }
-        );
+            });
+        }
     }
 
-    // Validate and process the form when Submit is clicked.
+    // Handles form submission without navigating away from the page.
     form.addEventListener("submit", function (event) {
         event.preventDefault();
 
@@ -776,6 +847,7 @@ ${linksXML}
         generateIntroduction();
     });
 
-    // Set the correct course numbers when the page first loads.
+    // Sets up the original course entries.
+    ensureRemoveButtons();
     updateCourseNumbers();
 });

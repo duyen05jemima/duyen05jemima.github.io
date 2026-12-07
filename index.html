@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -6,7 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
     <meta name="description"
-        content="Duyen Jemima Bachu's personal webpage at UNC Charlotte.">
+        content="Duyen Jemima Bachu's personal webpage at UNC Charlotte, featuring her academic journey, interests, and websites.">
 
     <title>Duyen Jemima Bachu | Welcome to My Personal Webpage!</title>
 
@@ -27,9 +26,10 @@
             line-height: 1.6;
         }
 
+        /* This div groups the content into a white wrapper separate from the body background. */
         #page-wrapper {
             margin: 0 auto;
-            /* White background separates the content from the page background. */
+            /* White background gives the dark body text strong contrast and a clean reading area. */
             background-color: #ffffff;
             min-height: 100vh;
             padding: 25px;
@@ -38,13 +38,13 @@
         header {
             text-align: center;
             background-color: #1f2a44;
-            /* White text provides contrast against the dark navy header. */
+            /* White text provides strong contrast against the dark navy header. */
             color: #ffffff;
             padding: 25px;
             border-radius: 10px;
         }
 
-        /* The page-title class gives the main heading its own font and responsive size. */
+        /* The page-title class gives the main heading its own font and size. */
         .page-title {
             margin: 0;
             font-size: 2.2rem;
@@ -78,7 +78,8 @@
             margin: 0 15px;
         }
 
-        nav a:hover {
+        nav a:hover,
+        nav a:focus {
             text-decoration: underline;
         }
 
@@ -112,7 +113,8 @@
             color: #174f91;
         }
 
-        a:hover {
+        a:hover,
+        a:focus {
             color: #8a5b00;
         }
 
@@ -121,7 +123,7 @@
             padding: 20px;
             text-align: center;
             background-color: #1f2a44;
-            /* White text contrasts with the dark navy footer. */
+            /* White text provides strong contrast against the dark navy footer. */
             color: #ffffff;
             border-radius: 8px;
         }
@@ -146,19 +148,20 @@
         }
     </style>
 
+    <!-- Accumulus (Cloud) validator -->
     <script src="https://lint.page/kit/4d0fe3.js"
         crossorigin="anonymous"></script>
 </head>
 
 <body>
-    <!-- This div groups the webpage content into one container to control its width, spacing, and background. The page-wrapper ID identifies this container. -->
+    <!-- This div is needed to group all page content into one white wrapper that is styled separately from the body. -->
     <div id="page-wrapper">
 
         <header>
-            <!-- The page-title class styles the main heading consistently. -->
+            <!-- The page-title class styles this heading separately; the class is needed because the h1 uses a different font than the rest of the page. -->
             <h1 class="page-title">Duyen Jemima Bachu</h1>
 
-            <!-- The site-logo class controls the size and spacing of the SVG logo. -->
+            <!-- The site-logo class sizes the decorative SVG logo. -->
             <svg class="site-logo"
                 xmlns="http://www.w3.org/2000/svg"
                 viewBox="0 0 70 70"
@@ -172,16 +175,17 @@
             <p><em>My Personal Webpage | UNC Charlotte</em></p>
         </header>
 
+        <!-- These navigation links connect the page sections and the course site. -->
         <nav aria-label="Main navigation">
             <a href="#home">Home</a>
+            <a href="#interests">Interests</a>
             <a href="#websites">My Websites</a>
             <a href="itis3135/">ITIS 3135</a>
         </nav>
 
-        <!-- The home ID provides a navigation target for the Home link. -->
         <main id="home">
+
             <section aria-labelledby="welcome-heading">
-                <!-- The welcome-heading ID identifies the heading for this section. -->
                 <h2 id="welcome-heading">
                     Welcome to My Personal Webpage!
                 </h2>
@@ -194,43 +198,99 @@
 
                 <p>
                     This website is my personal webpage where I share
-                    information about myself, my academic journey, and
-                    the websites I have created during my time at UNC
-                    Charlotte.
+                    information about myself, my academic journey, my
+                    interests, and the websites I have created during
+                    my time at UNC Charlotte.
                 </p>
             </section>
 
-            <!-- The websites ID provides a navigation target for the My Websites link. -->
-            <section id="websites" aria-labelledby="websites-heading">
-                <!-- The websites-heading ID identifies this section's heading. -->
-                <h3 id="websites-heading">My Websites</h3>
+            <section id="interests" aria-labelledby="interests-heading">
+                <h2 id="interests-heading">
+                    Interests &amp; Fun Facts
+                </h2>
 
                 <p>
-                    You can visit my other websites using the link below:
+                    Outside of my academic life, I enjoy exploring
+                    different interests, learning new things, and
+                    spending time on activities that allow me to be
+                    creative and active.
                 </p>
 
                 <ul>
                     <li>
-                        <a href="https://www.charlotte.edu/">
-                            UNC Charlotte Official Website
+                        <strong>Multilingual:</strong>
+                        I speak multiple languages and enjoy being
+                        able to communicate with people from different
+                        backgrounds.
+                    </li>
+
+                    <li>
+                        <strong>Basketball:</strong>
+                        I enjoy playing basketball and staying active
+                        through sports.
+                    </li>
+
+                    <li>
+                        <strong>Badminton:</strong>
+                        I also enjoy playing badminton, especially
+                        because it combines fun, movement, and skill.
+                    </li>
+
+                    <li>
+                        <strong>Photography:</strong>
+                        I love photography and capturing interesting
+                        moments, places, and memories.
+                    </li>
+                </ul>
+            </section>
+
+            <section id="websites" aria-labelledby="websites-heading">
+                <h2 id="websites-heading">My Websites</h2>
+
+                <p>
+                    You can explore my design firm website and learn
+                    more about my work through the link below.
+                </p>
+
+                <ul>
+                    <li>
+                        <a href="duyenjemimadesigns.com/">
+                            Duyen Jemima Bachu Designs
                         </a>
                     </li>
                 </ul>
             </section>
+
         </main>
 
         <footer>
             <p>
-                <a href="../duyenjemimadesigns.com/index.html">
-                    Designed by Duyen Jemima Bachu
+                Designed by
+                <a href="duyenjemimadesigns.com/">
+                    Duyen Jemima Bachu Designs
                 </a>
             </p>
 
-            <p>&copy; 2026 Duyen Jemima Bachu</p>
+            <p>
+                &copy; 2026 Duyen Jemima Bachu
+            </p>
+
+            <p>
+                <a href="https://validator.w3.org/nu/">
+                    HTML Validation
+                </a> |
+                <a href="https://jigsaw.w3.org/css-validator/">
+                    CSS Validation
+                </a> |
+                <a href="https://wave.webaim.org/">
+                    Accessibility Check
+                </a>
+            </p>
         </footer>
 
     </div>
 
+    <!-- Lama (Vicunadator) validator -->
     <script src="https://divonbriesen.github.io/teaching/tools/standards-check.js"></script>
 </body>
 </html>

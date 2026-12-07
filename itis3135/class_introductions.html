@@ -13,12 +13,15 @@
     <link rel="stylesheet" href="styles/default.css">
     <link rel="icon" href="images/favicon.ico" type="image/x-icon">
 
-    <script src="scripts/HTMLInclude.min.js"></script>
-    <script src="scripts/introductions.js" defer></script>
+    <!-- Vicunadator (Llama) validation script. -->
     <script src="https://divonbriesen.github.io/teaching/tools/standards-check.js" defer></script>
+
+    <!-- Accumulus validation script: keep this last in the head. -->
+    <script src="https://lint.page/kit/4d0fe3.js" crossorigin="anonymous"></script>
 </head>
 
 <body>
+    <!-- This div loads the shared header component. -->
     <div data-include="components/header.html"></div>
 
     <main id="main-content">
@@ -30,13 +33,26 @@
             and learn more about their backgrounds, interests, and personalities.
         </p>
 
+        <figure>
+            <img src="images/bunny.png"
+                 alt="White bunny mascot with bows on its ears"
+                 width="160"
+                 height="160">
+            <figcaption>Disco Bunny, the mascot of my course website.</figcaption>
+        </figure>
+
         <p id="loading-message" aria-live="polite">
             Loading classmates' introductions...
         </p>
 
+        <!-- This div holds the classmate introductions loaded by JavaScript. -->
         <div id="classmates-container"></div>
     </main>
 
+    <!-- This div loads the shared footer component. -->
     <div data-include="components/footer.html"></div>
+
+    <script src="scripts/HTMLInclude.min.js"></script>
+    <script src="scripts/introductions.js" defer></script>
 </body>
 </html>

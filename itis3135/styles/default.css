@@ -1,3 +1,4 @@
+
 /* ---------- General styles ---------- */
 
 /*
@@ -356,6 +357,12 @@ button:hover,
     border-radius: 10px;
     border: 2px solid #d8cbd0;
     margin: 0 auto;
+}
+
+.card-gallery figure img {
+    width: 150px;
+    height: 150px;
+    object-fit: contain;
 }
 
 .card-title {
@@ -719,6 +726,7 @@ figcaption {
     color: #9e5968;
 }
 
+/* Styles the divider between picture sections. */
 hr {
     border: 0;
     border-top: 4px solid #d4af87;
@@ -727,12 +735,15 @@ hr {
 
 /* ---------- Introduction page ---------- */
 
-.intro-name {
+/* Styles the h6 display name prominently and prevents wrapping. */
+h6 {
     font-family: Georgia, serif;
-    font-size: clamp(1.3rem, 4vw, 2rem);
+    font-size: 2.2rem;
+    font-weight: bold;
     text-align: center;
     color: #9e5968;
     margin: 1rem 0;
+    white-space: nowrap;
 }
 
 /* ---------- Class Introductions page ---------- */
@@ -823,5 +834,100 @@ hr {
 
     #classmates-container {
         grid-template-columns: 1fr;
+    }
+}
+
+/* ---------- Everything Pictures page image layouts ---------- */
+
+/* Places image versions in responsive rows. */
+.picture-links,
+.distorted-images,
+.comparison-images {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    align-items: flex-start;
+    gap: 1rem;
+}
+
+/* Displays the GIF, grayscale, and black-and-white versions. */
+.picture-links figure {
+    flex: 1 1 180px;
+    max-width: 250px;
+    margin: 0.5rem;
+}
+
+.picture-links img {
+    display: block;
+    width: 100%;
+    height: auto;
+}
+
+/* Displays the original image smaller using CSS only. */
+.small-image {
+    display: block;
+    width: 15%;
+    height: auto;
+    margin: 1rem auto;
+}
+
+/* Displays the image resized to approximately 600 pixels wide. */
+.edited-image {
+    display: block;
+    width: 600px;
+    max-width: 100%;
+    height: auto;
+    margin: 1rem auto;
+}
+
+/* Organizes the four distorted image examples. */
+.distorted-images figure {
+    flex: 1 1 180px;
+    max-width: 240px;
+    margin: 0.5rem;
+}
+
+.distorted-images img {
+    display: block;
+    width: 100%;
+    height: 220px;
+    object-fit: fill;
+}
+
+/* Places the properly resized and low-resolution images side by side. */
+.comparison-images figure {
+    flex: 1 1 280px;
+    max-width: 400px;
+    margin: 0.5rem;
+}
+
+.comparison-images img {
+    display: block;
+    width: 100%;
+    height: 250px;
+    object-fit: fill;
+}
+
+/* Styles captions for the picture examples. */
+.picture-links figcaption,
+.distorted-images figcaption,
+.comparison-images figcaption {
+    margin-top: 0.5rem;
+    text-align: center;
+    font-size: 0.95rem;
+    color: #806d72;
+}
+
+/* Keeps picture examples responsive on smaller screens. */
+@media (max-width: 600px) {
+    .small-image {
+        width: 35%;
+    }
+
+    .picture-links figure,
+    .distorted-images figure,
+    .comparison-images figure {
+        flex-basis: 100%;
+        max-width: 100%;
     }
 }

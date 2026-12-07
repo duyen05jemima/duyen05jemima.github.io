@@ -1,0 +1,417 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Duyen Bachu's Disco Bunny | ITIS3135 | Everything Pictures</title>
+
+    <link rel="icon" href="images/favicon.ico" type="image/x-icon">
+    <link rel="stylesheet" href="styles/default.css">
+
+    <!-- Vicunadator (Llama) validation script. -->
+    <script src="https://divonbriesen.github.io/teaching/tools/standards-check.js" defer></script>
+
+    <!-- Accumulus validation script: keep this last in the head. -->
+    <script src="https://lint.page/kit/4d0fe3.js" crossorigin="anonymous"></script>
+</head>
+
+<body>
+
+    <!-- This div loads the shared course website header component. -->
+    <div data-include="components/header.html"></div>
+
+    <main>
+        <h2>Everything Pictures</h2>
+
+        <p>
+            Welcome to my Everything Pictures page! This page demonstrates
+            how digital images behave on the web. Using a photograph from
+            Pexels and one personal photograph, I explore different image
+            formats, grayscale and black-and-white versions, resizing with
+            CSS versus an image editor, distorted proportions, and the
+            quality loss that occurs when a small image is enlarged.
+        </p>
+
+        <!-- SECTION 1: PEXELS IMAGE -->
+        <section>
+            <h3>Demonstrating Image Manipulation with a Ferry Photo from Pexels</h3>
+
+            <p>
+                I selected this photograph because it captures a ferry
+                departing from Istanbul's waterfront during sunset. The
+                combination of the blue water, warm evening sky, city
+                buildings, and ferry creates an interesting range of
+                colors and details. The original downloaded image is a
+                <strong>WebP</strong> file measuring
+                <strong>2048 × 1536 pixels</strong>, with a file size of
+                <strong>approximately 0.56 MB</strong>. The photographer
+                is <strong>Gece G</strong>.
+            </p>
+
+            <article>
+                <h4>Original Image</h4>
+
+                <p>
+                    Photograph credit:
+                    <a href="https://www.pexels.com/@gece-g-2152326599/">
+                        Gece G on Pexels
+                    </a>.
+                    View the
+                    <a href="https://www.pexels.com/photo/ferry-departure-at-sunset-in-istanbul-waterfront-37998220/">
+                        original photograph on Pexels
+                    </a>.
+                </p>
+
+                <p>
+                    Open each image version:
+                    <a href="images/ferry-departure-istanbul@gece-g_pexels.webp"
+                       target="_blank" rel="noopener">
+                        Original WebP
+                    </a> |
+                    <a href="images/ferry-departure-istanbul@gece-g_pexels-converted.gif"
+                       target="_blank" rel="noopener">
+                        Original as a GIF
+                    </a> |
+                    <a href="images/ferry-departure-istanbul@gece-g_pexels-grayscale.jpg"
+                       target="_blank" rel="noopener">
+                        Grayscale
+                    </a> |
+                    <a href="images/ferry-departure-istanbul@gece-g_pexels-black-white.jpg"
+                       target="_blank" rel="noopener">
+                        Black and White
+                    </a>
+                </p>
+
+                <figure>
+                    <img src="images/ferry-departure-istanbul@gece-g_pexels.webp"
+                         alt="A ferry departing from Istanbul waterfront across the blue water during sunset">
+                    <figcaption>
+                        Original color photograph of a ferry departing from Istanbul at sunset, photographed by Gece G.
+                    </figcaption>
+                </figure>
+            </article>
+
+            <article>
+                <h4>Downsizing Images with CSS</h4>
+
+                <p>
+                    CSS can make an image appear smaller without changing
+                    the original image file. The browser still downloads
+                    the full-size image, even though it is displayed at
+                    a smaller size. The height automatically adjusts to
+                    preserve the original proportions.
+                </p>
+
+                <figure>
+                    <!-- Inline CSS reduces the image to 15% width while preserving its proportions. -->
+                    <img src="images/ferry-departure-istanbul@gece-g_pexels.webp"
+                         style="width: 15%; height: auto;"
+                         alt="Ferry departing from Istanbul displayed at a smaller size using CSS">
+                    <figcaption>
+                        Original image displayed at 15% of its width using CSS.
+                    </figcaption>
+                </figure>
+            </article>
+
+            <article>
+                <h4>Proper Reduction of Image with Editor</h4>
+
+                <p>
+                    This version was resized using an image editor and saved
+                    as a separate JPEG file. The resized image is
+                    <strong>600 × 450 pixels</strong>. Unlike CSS resizing,
+                    this process changes the actual pixel dimensions of
+                    the image file.
+                </p>
+
+                <figure>
+                    <img src="images/ferry-departure-istanbul@gece-g_pexels-resized-600x450.jpg"
+                         width="600"
+                         height="450"
+                         alt="Ferry departing from Istanbul at sunset, resized to 600 by 450 pixels">
+                    <figcaption>
+                        Image resized with an editor to 600 × 450 pixels.
+                    </figcaption>
+                </figure>
+            </article>
+
+            <article>
+                <h4>Improper Image Proportions with CSS</h4>
+
+                <p>
+                    Changing the width or height independently can distort
+                    an image. The following examples use the properly
+                    resized image but change one dimension while keeping
+                    the other dimension the same. This makes the ferry
+                    photograph look stretched horizontally or vertically.
+                </p>
+
+                <!-- This div organizes the four CSS-distorted image examples in a row. -->
+                <div class="distorted-images">
+                    <figure>
+                        <img class="distort-wide-one"
+                             src="images/ferry-departure-istanbul@gece-g_pexels-resized-600x450.jpg"
+                             alt="Ferry photograph stretched horizontally by reducing its height">
+                        <figcaption>
+                            Wider appearance: original width, height reduced by approximately 33%.
+                        </figcaption>
+                    </figure>
+
+                    <figure>
+                        <img class="distort-wide-two"
+                             src="images/ferry-departure-istanbul@gece-g_pexels-resized-600x450.jpg"
+                             alt="Ferry photograph stretched even wider by reducing its height further">
+                        <figcaption>
+                            More horizontal distortion: height reduced again.
+                        </figcaption>
+                    </figure>
+
+                    <figure>
+                        <img class="distort-tall-one"
+                             src="images/ferry-departure-istanbul@gece-g_pexels-resized-600x450.jpg"
+                             alt="Ferry photograph stretched vertically by reducing its width">
+                        <figcaption>
+                            Taller appearance: original height, width reduced by approximately 33%.
+                        </figcaption>
+                    </figure>
+
+                    <figure>
+                        <img class="distort-tall-two"
+                             src="images/ferry-departure-istanbul@gece-g_pexels-resized-600x450.jpg"
+                             alt="Ferry photograph stretched even taller by reducing its width further">
+                        <figcaption>
+                            More vertical distortion: width reduced again.
+                        </figcaption>
+                    </figure>
+                </div>
+            </article>
+
+            <article>
+                <h4>Improper Enlarging with CSS</h4>
+
+                <p>
+                    These two images are displayed at the same dimensions.
+                    The first comes from the properly resized 600 × 450
+                    image. The second comes from a much smaller image
+                    reduced to 25% of the resized version. Enlarging the
+                    smaller file makes it appear less detailed and blurry.
+                </p>
+
+                <!-- This div places the two image-quality comparisons side by side. -->
+                <div class="comparison-images">
+                    <figure>
+                        <img src="images/ferry-departure-istanbul@gece-g_pexels-resized-600x450.jpg"
+                             width="300"
+                             height="225"
+                             alt="Ferry photograph displayed at 300 by 225 pixels from the larger resized image">
+                        <figcaption>
+                            Larger source image: clearer quality.
+                        </figcaption>
+                    </figure>
+
+                    <figure>
+                        <img src="images/ferry-departure-istanbul@gece-g_pexels-reduced-25-percent.jpg"
+                             width="300"
+                             height="225"
+                             alt="Ferry photograph enlarged from a smaller 25 percent image, showing reduced image quality">
+                        <figcaption>
+                            25% reduced source image enlarged: lower quality.
+                        </figcaption>
+                    </figure>
+                </div>
+            </article>
+        </section>
+
+        <hr>
+
+        <!-- SECTION 2: PERSONAL GEOMETRY IMAGE -->
+        <section>
+            <h3>Demonstrating Image Manipulation with a Giant Round Ornament Photo</h3>
+
+            <p>
+                For my personal photograph, I chose a giant circular
+                decoration made of white and gold lights and silver
+                tinsel. I positioned myself in the center with my chin
+                resting on my hands. The large circular ornament provides
+                a clear example of a round object that can be used to
+                demonstrate correct and incorrect image proportions.
+                I took this photograph myself.
+            </p>
+
+            <article>
+                <h4>Original Image</h4>
+
+                <p>
+                    Photographer: Duyen Bachu.
+                </p>
+
+                <p>
+                    Open each image version:
+                    <a href="images/circular-christmas-lights-with-me-personal-original.webp"
+                       target="_blank" rel="noopener">
+                        Original WebP
+                    </a> |
+                    <a href="images/circular-christmas-lights-with-me-converted.gif"
+                       target="_blank" rel="noopener">
+                        Original as a GIF
+                    </a> |
+                    <a href="images/circular-christmas-lights-with-me-grayscale.jpg"
+                       target="_blank" rel="noopener">
+                        Grayscale
+                    </a> |
+                    <a href="images/circular-christmas-lights-with-me-black-white.jpg"
+                       target="_blank" rel="noopener">
+                        Black and White
+                    </a>
+                </p>
+
+                <figure>
+                    <img src="images/circular-christmas-lights-with-me-personal-original.webp"
+                         alt="Duyen Bachu posing inside a giant circular ornament decorated with gold and white lights">
+                    <figcaption>
+                        Original personal photograph featuring a giant round light decoration.
+                    </figcaption>
+                </figure>
+            </article>
+
+            <article>
+                <h4>Downsizing Images with CSS</h4>
+
+                <p>
+                    CSS can also display my personal photograph at a
+                    smaller size without changing the original file.
+                    The browser still downloads the full-size image,
+                    and the height adjusts automatically to preserve
+                    its proportions.
+                </p>
+
+                <figure>
+                    <!-- Inline CSS reduces the image to 15% width while preserving its proportions. -->
+                    <img src="images/circular-christmas-lights-with-me-personal-original.webp"
+                         style="width: 15%; height: auto;"
+                         alt="Duyen Bachu inside a circular light decoration, displayed smaller using CSS">
+                    <figcaption>
+                        Original personal photograph displayed at 15% of its width using CSS.
+                    </figcaption>
+                </figure>
+            </article>
+
+            <article>
+                <h4>Proper Reduction of Image with Editor</h4>
+
+                <p>
+                    I also resized the personal photograph in an image
+                    editor and saved it as a separate JPEG file. This
+                    version measures <strong>600 × 800 pixels</strong>
+                    and maintains the same proportions as the resized
+                    source image.
+                </p>
+
+                <figure>
+                    <img src="images/circular-christmas-lights-with-me-resized-600x800.jpg"
+                         width="600"
+                         height="800"
+                         alt="Duyen Bachu inside a circular light decoration, resized to 600 by 800 pixels">
+                    <figcaption>
+                        Personal photograph resized with an editor to 600 × 800 pixels.
+                    </figcaption>
+                </figure>
+            </article>
+
+            <article>
+                <h4>Improper Image Proportions with CSS</h4>
+
+                <p>
+                    The circular ornament makes image distortion easy
+                    to recognize. When the width and height are changed
+                    independently, the circular decoration becomes
+                    stretched into an oval shape. These examples use
+                    the properly resized image with altered dimensions.
+                </p>
+
+                <!-- This div organizes the four CSS-distorted personal image examples in a row. -->
+                <div class="distorted-images">
+                    <figure>
+                        <img class="distort-wide-one"
+                             src="images/circular-christmas-lights-with-me-resized-600x800.jpg"
+                             alt="Circular ornament photograph stretched horizontally into a wide oval">
+                        <figcaption>
+                            Wider appearance: original width, height reduced by approximately 33%.
+                        </figcaption>
+                    </figure>
+
+                    <figure>
+                        <img class="distort-wide-two"
+                             src="images/circular-christmas-lights-with-me-resized-600x800.jpg"
+                             alt="Circular ornament photograph stretched further into a wide oval">
+                        <figcaption>
+                            More horizontal distortion: height reduced again.
+                        </figcaption>
+                    </figure>
+
+                    <figure>
+                        <img class="distort-tall-one"
+                             src="images/circular-christmas-lights-with-me-resized-600x800.jpg"
+                             alt="Circular ornament photograph stretched vertically into a tall oval">
+                        <figcaption>
+                            Taller appearance: original height, width reduced by approximately 33%.
+                        </figcaption>
+                    </figure>
+
+                    <figure>
+                        <img class="distort-tall-two"
+                             src="images/circular-christmas-lights-with-me-resized-600x800.jpg"
+                             alt="Circular ornament photograph stretched further into a tall oval">
+                        <figcaption>
+                            More vertical distortion: width reduced again.
+                        </figcaption>
+                    </figure>
+                </div>
+            </article>
+
+            <article>
+                <h4>Improper Enlarging with CSS</h4>
+
+                <p>
+                    Both photographs below are displayed at the same
+                    dimensions. The first uses the properly resized
+                    600 × 800 image. The second uses the version
+                    reduced to 25% of the resized image. When the
+                    smaller image is enlarged, it loses detail and
+                    appears less sharp.
+                </p>
+
+                <!-- This div places the two personal image-quality comparisons side by side. -->
+                <div class="comparison-images">
+                    <figure>
+                        <img src="images/circular-christmas-lights-with-me-resized-600x800.jpg"
+                             width="300"
+                             height="400"
+                             alt="Circular ornament photograph displayed at 300 by 400 pixels from the larger resized image">
+                        <figcaption>
+                            Larger source image: clearer quality.
+                        </figcaption>
+                    </figure>
+
+                    <figure>
+                        <img src="images/circular-christmas-lights-with-me-reduced-25-percent.jpg"
+                             width="300"
+                             height="400"
+                             alt="Circular ornament photograph enlarged from a smaller 25 percent image, showing reduced image quality">
+                        <figcaption>
+                            25% reduced source image enlarged: lower quality.
+                        </figcaption>
+                    </figure>
+                </div>
+            </article>
+        </section>
+    </main>
+
+    <!-- This div loads the shared course website footer component. -->
+    <div data-include="components/footer.html"></div>
+
+    <script src="scripts/HTMLInclude.min.js"></script>
+</body>
+</html>
